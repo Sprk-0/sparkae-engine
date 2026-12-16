@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SparkAE for Independent Assessment Services — Rev5 Examine Engine</title>
-<meta name="description" content="For FedRAMP Recognized independent assessment services — historically 3PAOs. SparkAE is the Rev5 7-gate Examine engine: default self-contained / zero outbound, published evidence floors, with each Satisfied marked when one was not met, and the same engine as the GRC API. Not the assessor of record.">
+<meta name="description" content="For FedRAMP Recognized independent assessment services — historically 3PAOs. SparkAE is the Rev5 Examine engine, with seven recorded gates of text and date rules: default self-contained / zero outbound, published evidence floors, with each Satisfied marked when one was not met, and the same engine as the GRC API. Not the assessor of record.">
 <link rel="canonical" href="https://sparkae.ai/assessors.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F1419'/%3E%3Cpath d='M16 5L25 16L16 27L7 16Z' fill='%23B23A1C'/%3E%3C/svg%3E">
 <!-- Open Graph / social cards -->
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="SparkAE">
 <meta property="og:url" content="https://sparkae.ai/assessors.html">
 <meta property="og:title" content="SparkAE for Independent Assessment Services — Rev5 Examine Engine">
-<meta property="og:description" content="For FedRAMP Recognized independent assessment services — historically 3PAOs. SparkAE is the Rev5 7-gate Examine engine: default self-contained / zero outbound, published evidence floors, with each Satisfied marked when one was not met, and the same engine as the GRC API. Not the assessor of record.">
+<meta property="og:description" content="For FedRAMP Recognized independent assessment services — historically 3PAOs. SparkAE is the Rev5 Examine engine, with seven recorded gates of text and date rules: default self-contained / zero outbound, published evidence floors, with each Satisfied marked when one was not met, and the same engine as the GRC API. Not the assessor of record.">
 <!-- The social card is a real 1200x630 image: a link shared to LinkedIn or Slack
      otherwise renders as a bare text row. It is rendered from og-card.src.html
      in the private repository and copied into static/ here; its numbers mirror
@@ -21,12 +21,12 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SparkAE: every determination, traced to evidence. 410 controls, 1,429 objectives, FedRAMP High baseline, 7 deterministic gates.">
+<meta property="og:image:alt" content="SparkAE: every determination, traced to evidence. 410 controls, 1,429 objectives, FedRAMP High baseline, 7 recorded gates of text and date rules.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sparkae.ai/static/og-card.png">
-<meta name="twitter:image:alt" content="SparkAE: every determination, traced to evidence. 410 controls, 1,429 objectives, FedRAMP High baseline, 7 deterministic gates.">
+<meta name="twitter:image:alt" content="SparkAE: every determination, traced to evidence. 410 controls, 1,429 objectives, FedRAMP High baseline, 7 recorded gates of text and date rules.">
 <meta name="twitter:title" content="SparkAE for Independent Assessment Services — Rev5 Examine Engine">
-<meta name="twitter:description" content="For FedRAMP Recognized independent assessment services — historically 3PAOs. SparkAE is the Rev5 7-gate Examine engine: default self-contained / zero outbound, published evidence floors, with each Satisfied marked when one was not met, and the same engine as the GRC API. Not the assessor of record.">
+<meta name="twitter:description" content="For FedRAMP Recognized independent assessment services — historically 3PAOs. SparkAE is the Rev5 Examine engine, with seven recorded gates of text and date rules: default self-contained / zero outbound, published evidence floors, with each Satisfied marked when one was not met, and the same engine as the GRC API. Not the assessor of record.">
 <link rel="stylesheet" href="ae-editorial.css" integrity="sha384-LpArB623wEGstWRRsUAdaIEdseKGnJc7mC4VMyxXzHHkZIOn3+YEwJUfpv007dcZ" crossorigin="anonymous">
 <style>
 /* ── Assessor page-specific components (editorial tokens only) ── */
@@ -128,14 +128,14 @@
   <div class="container">
     <div class="hero-badge fade-up"><span class="dot"></span> For FedRAMP Recognized Independent Assessment Services &mdash; historically 3PAOs</div>
     <h1 class="fade-up fade-up-1">Automate EXAMINE preparation. <em>Keep the judgment.</em></h1>
-    <p class="sub fade-up fade-up-2">The Examine pass of a Rev5 engagement, prepared by a deterministic 7-gate engine: every &ldquo;Determine if&rdquo; objective traced to the evidence passage the engine used, every ODP checked for a stated value, draft findings written with citations. Interview, Test, overrides, and the signature stay with you. <strong>Nothing leaves your network.</strong></p>
+    <p class="sub fade-up fade-up-2">The Examine pass of a Rev5 engagement, prepared by a deterministic engine with seven recorded gates of text and date rules: every &ldquo;Determine if&rdquo; objective traced to the evidence passage the engine used, every typed ODP checked for a stated value, draft findings written with citations. Interview, Test, overrides, and the signature stay with you. <strong>Nothing leaves your network.</strong></p>
     <div class="ctas fade-up fade-up-3">
       <a class="btn btn-primary" href="demo-standalone.html">Run the live engine →</a>
       <a class="btn btn-ghost" href="#cta">Request a fit call</a>
     </div>
     <p class="preview-note fade-up fade-up-3">
       <span class="tag">Public preview</span>
-      <span><strong>This build runs the engine, not a recording.</strong> It reads the documents you give it and computes every determination in the baseline. Those determinations are automated EXAMINE preparation an assessor checks, not an authorization decision, and their accuracy rests on a small published case set rather than on real authorization packages — what the engine gets wrong is published beside what it gets right: <a href="https://github.com/Sprk-0/sparkae-engine/tree/main/tests/benchmark" rel="noopener">the accuracy benchmark →</a>. This describes the public build in this repository, not the commercial server product.</span>
+      <span><strong>This build runs the engine, not a recording.</strong> It reads the documents you give it and computes every determination in the baseline. Those determinations are automated EXAMINE preparation an assessor checks, not an authorization decision, and their accuracy rests on a small published case set rather than on real authorization packages — what the engine gets wrong is published beside what it gets right: <a href="https://github.com/Sprk-0/sparkae-engine/tree/main/tests/benchmark" rel="noopener">the published benchmark case set →</a>. This describes the public build in this repository, not the commercial server product.</span>
     </p>
   </div>
 </section>
@@ -143,15 +143,15 @@
 <!-- ══ INDEPENDENCE ══ -->
 <section id="examine" class="warm">
   <div class="container">
-    <div class="section-label">Independence</div>
-    <div class="section-title">An independent engine is <em>more defensible</em> than homegrown tooling.</div>
-    <div class="section-sub">Not built by the provider, not built by you. When the PMO questions a finding, &ldquo;the Examine method was run by an independent engine, and here is the evidence trace&rdquo; is a stronger answer than &ldquo;our assessor read it.&rdquo;</div>
+    <div class="section-label">Who builds it</div>
+    <div class="section-title">Assessment-assist software built and maintained by ONE Solution Cyber, <em>reading the package</em>, not the running system.</div>
+    <div class="section-sub">SparkAE is assessment-assist software built and maintained by ONE Solution Cyber. It reads the package, not the running system. When the PMO questions a finding, &ldquo;here is the evidence trace behind the Examine draft&rdquo; points to the passage the engine used.</div>
 
     <div class="exam-grid">
       <div class="exam-card fade-up">
         <div class="exam-num">01</div>
         <h3>Same rules, every assessor, every run</h3>
-        <p>Deterministic gates, no model drift. Two assessors on the same SSP get the same Examine draft, and a rerun on version 14 of the package is a diff, not a fresh read.</p>
+        <p>Recorded text and date rules, applied the same way on every run. Two assessors on the same SSP get the same Examine draft, and a rerun on version 14 of the package is a diff, not a fresh read.</p>
       </div>
       <div class="exam-card fade-up fade-up-1">
         <div class="exam-num">02</div>
@@ -193,8 +193,8 @@
       <div class="ba-col after">
         <h3><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg> With SparkAE</h3>
         <ul>
-          <li><span class="icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bolt"/></svg></span>7-gate engine evaluates all 1,307 Moderate DIFs against uploaded evidence in a single run</li>
-          <li><span class="icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-lock"/></svg></span>Every ODP automatically checked — undefined parameters flagged immediately</li>
+          <li><span class="icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bolt"/></svg></span>The engine, with its seven recorded gates of text and date rules, evaluates all 1,307 Moderate DIFs against uploaded evidence in a single run</li>
+          <li><span class="icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-lock"/></svg></span>Every typed ODP automatically checked — undefined parameters flagged immediately</li>
           <li><span class="icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-target"/></svg></span>BM25 retrieval matches evidence to objectives with citations (lexical in the public reference build; semantic retrieval is a server-product option)</li>
           <li><span class="icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-doc"/></svg></span>Draft findings with evidence refs — nothing is final until an assessor adopts it</li>
           <li><span class="icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check-circle"/></svg></span>Same engine, same rules, same output — every assessor, every time</li>
@@ -209,9 +209,9 @@
 <!-- ══ PILOT SUCCESS CRITERIA ══ -->
 <section id="roi" class="warm">
   <div class="container">
-    <div class="section-label">Pilot success criteria</div>
-    <div class="section-title">What a pilot has to prove. <em>Measured on your engagement.</em></div>
-    <div class="section-sub">We do not publish customer results yet, and no savings figure appears here until a pilot produces one. These are the measures a 30-day pilot is scored against, with your reviewers keeping the numbers.</div>
+    <div class="section-label">Proposed pilot criteria</div>
+    <div class="section-title">What a pilot would need to show. <em>Measured on your engagement.</em></div>
+    <div class="section-sub">We do not publish customer results yet, and no savings figure appears here until a pilot produces one. If a pilot runs, these are the measures it would be scored against, with your reviewers keeping the numbers.</div>
 
     <div class="roi-box">
       <div class="roi-grid">
@@ -245,7 +245,7 @@
     </div>
 
     <div class="pullquote">
-      SparkAE examines the package so the assessor can examine the system. Deterministic 7-gate Examine engine, self-contained by default; evidence floors the reference build publishes as its ruleset; a Satisfied that does not clear them is still returned, flagged for review rather than withheld, and they are lexical thresholds, not a guarantee the objective was addressed; the same engine behind the assessor UI and the GRC API.
+      SparkAE examines the package so the assessor can examine the system. Deterministic Examine engine with seven recorded gates of text and date rules, self-contained by default; evidence floors the reference build publishes as its ruleset; a Satisfied that does not clear them is still returned, flagged for review rather than withheld, and they are lexical thresholds, not a guarantee the objective was addressed; the same engine behind the assessor UI and the GRC API.
     </div>
   </div>
 </section>
@@ -302,7 +302,7 @@
     <div class="trust-grid">
       <div class="trust-card">
         <h3>"Does this compromise our independence?"</h3>
-        <p>The opposite. SparkAE is a third-party tool — not built by the CSP, not built by you. Using an independent validation engine is <strong>more defensible</strong> than homegrown tooling. When the PMO questions a finding, "the Examine method was run by an independent engine, and here is the evidence trace" is a stronger answer than "our assessor read it." SparkAE is not the assessor of record.</p>
+        <p>SparkAE is assessment-assist software built and maintained by ONE Solution Cyber. It reads the package, not the running system, and every determination it drafts cites the evidence passage it used. When the PMO questions a finding, "here is the evidence trace behind the Examine draft" points to that passage. SparkAE is not the assessor of record, and your scope, testing, conclusions, overrides, and signature stay with you.</p>
       </div>
       <div class="trust-card">
         <h3>"What about CUI? Our clients' SSPs are sensitive."</h3>
@@ -392,7 +392,7 @@
       Email: <a href="mailto:info@sparkae.ai">info@sparkae.ai</a>
     </div>
     <p style="margin-top:28px;font-size:12px;line-height:1.6;color:var(--ink-soft);max-width:680px;margin-left:auto;margin-right:auto">
-      SparkAE is independence-preserving assessment infrastructure. It is not a FedRAMP Recognized
+      SparkAE is assessment-assist software. It is not a FedRAMP Recognized
       independent assessment service (historically, a 3PAO), it does not replace one, and it does
       not issue the official Security Assessment Report or an Authorization to Operate. It prepares
       the Examine pass your assessors own and sign. FedRAMP 20x support is not part of this

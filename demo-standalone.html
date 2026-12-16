@@ -3,13 +3,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Demo · SparkAE</title>
-<meta name="description" content="Interactive SparkAE demo — run the real deterministic 7-gate assessment engine in your browser across the FedRAMP lifecycle. Zero external calls.">
+<meta name="description" content="Interactive SparkAE demo — run the real deterministic assessment engine, with seven recorded gates of text and date rules, in your browser across the FedRAMP lifecycle. Zero external calls.">
 <link rel="canonical" href="https://sparkae.ai/demo-standalone.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F1419'/%3E%3Cpath d='M16 5L25 16L16 27L7 16Z' fill='%23B23A1C'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SparkAE">
 <meta property="og:url" content="https://sparkae.ai/demo-standalone.html">
-<meta property="og:title" content="SparkAE Demo — Run a Real 7-Gate Assessment">
+<meta property="og:title" content="SparkAE Demo: Run the Engine in Your Browser">
 <meta property="og:description" content="Run the real deterministic assessment engine in your browser across the FedRAMP lifecycle. Zero external calls.">
 <!-- The social card is a real 1200x630 image: a link shared to LinkedIn or Slack
      otherwise renders as a bare text row. It is rendered from og-card.src.html
@@ -19,10 +19,10 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SparkAE: every determination, traced to evidence. 410 controls, 1,429 objectives, FedRAMP High baseline, 7 deterministic gates.">
+<meta property="og:image:alt" content="SparkAE: every determination, traced to evidence. 410 controls, 1,429 objectives, FedRAMP High baseline, 7 recorded gates of text and date rules.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sparkae.ai/static/og-card.png">
-<meta name="twitter:image:alt" content="SparkAE: every determination, traced to evidence. 410 controls, 1,429 objectives, FedRAMP High baseline, 7 deterministic gates.">
+<meta name="twitter:image:alt" content="SparkAE: every determination, traced to evidence. 410 controls, 1,429 objectives, FedRAMP High baseline, 7 recorded gates of text and date rules.">
 <style>
 /* Self-hosted editorial typography — same faces and same files as the rest of
    the site (static/fonts/, matched by ae-editorial.css). Replaces the 24 Google-Fonts subsets the export
@@ -2452,7 +2452,7 @@ html,body{
         <div class="onb-phase"><span class="onb-phase-name">Quality</span><span class="onb-phase-list">QA Audit · Package Validator · Portfolio</span></div>
         <div class="onb-phase"><span class="onb-phase-name">Foundation</span><span class="onb-phase-list">Data Sources</span></div>
       </div>
-      <p class="onb-body">Try <strong>§01 Initial Assessment</strong> with the CloudVault sample first. That tab runs the seven gates and writes the exports this build actually ships: OSCAL assessment-results, findings / RET / POA&amp;M / TCW CSV, a summary, and a reproducibility receipt.</p>
+      <p class="onb-body">Try <strong>§01 Initial Assessment</strong> with the CloudVault sample first. That tab runs the seven recorded gates of text and date rules and writes the exports this build actually ships: OSCAL assessment-results, findings / RET / POA&amp;M / TCW CSV, a summary, and a reproducibility receipt.</p>
     </div>
 
     <div class="onb-step" data-onb-step="4">
@@ -2510,11 +2510,11 @@ html,body{
     </div>
     <h1>Run the engine on a package. <em>See every determination.</em></h1>
     <p class="page-hero-sub">
-      Pick a sample SSP, or upload your own package. <strong>&sect;01 runs the real deterministic engine in your browser</strong> — it indexes what you give it, walks every determination statement in the baseline through seven gates, and reports verdicts it computed, each citing the document it came from. Nothing is uploaded anywhere. The other eight sections are guided walkthroughs of the rest of the FedRAMP lifecycle, and are labelled as such.
+      Pick a sample SSP, or upload your own package. <strong>&sect;01 runs the real deterministic engine in your browser</strong> — it indexes what you give it, walks every determination statement in the baseline using seven recorded gates of text and date rules, and reports verdicts it computed, each citing the document it came from. Nothing is uploaded anywhere. The other eight sections are guided walkthroughs of the rest of the FedRAMP lifecycle, and are labelled as such.
     </p>
     <p class="preview-note">
       <span class="tag">Public preview</span>
-      <span><strong>This build runs the engine, not a recording.</strong> It reads the documents you give it and computes every determination in the baseline. Those determinations are automated EXAMINE preparation an assessor checks, not an authorization decision, and their accuracy rests on a small published case set rather than on real authorization packages &mdash; what the engine gets wrong is published beside what it gets right: <a href="https://github.com/Sprk-0/sparkae-engine/tree/main/tests/benchmark" rel="noopener">the accuracy benchmark &rarr;</a>. This describes the public build in this repository, not the commercial server product.</span>
+      <span><strong>This build runs the engine, not a recording.</strong> It reads the documents you give it and computes every determination in the baseline. Those determinations are automated EXAMINE preparation an assessor checks, not an authorization decision, and their accuracy rests on a small published case set rather than on real authorization packages &mdash; what the engine gets wrong is published beside what it gets right: <a href="https://github.com/Sprk-0/sparkae-engine/tree/main/tests/benchmark" rel="noopener">the published benchmark case set &rarr;</a>. This describes the public build in this repository, not the commercial server product.</span>
     </p>
   </div>
 </section>
@@ -2534,7 +2534,7 @@ html,body{
           <button class="uc-tab active" data-uc="initial">
             <span class="uc-num">§01</span>
             <span class="uc-name">Initial Assessment</span>
-            <span class="uc-sub">SSP → determinations · 7-gate adjudication <span class="uc-badge live">live engine</span></span>
+            <span class="uc-sub">SSP → determinations · seven recorded gates of text and date rules <span class="uc-badge live">live engine</span></span>
           </button>
           <button class="uc-tab" data-uc="annual">
             <span class="uc-num">§02</span>
@@ -2642,7 +2642,6 @@ html,body{
         <div class="rail-stat"><span class="rail-stat-label"><label for="engine-profile">Profile</label></span><span class="rail-stat-value"><select id="engine-profile" class="rail-input" aria-label="FedRAMP profile the live engine assesses against"><option value="Low" selected>FedRAMP Low</option><option value="Moderate">FedRAMP Moderate</option><option value="High">FedRAMP High</option></select></span></div>
         <div class="rail-stat"><span class="rail-stat-label"><label for="assessment-date">Assessed as of</label></span><span class="rail-stat-value"><input type="date" id="assessment-date" class="rail-input" value="2026-06-01" aria-label="Assessment date the temporal gates use — a declared input, never the clock"></span></div>
         <div class="rail-stat"><span class="rail-stat-label">Engine</span><span class="rail-stat-value" id="stat-engine">Deterministic</span></div>
-        <div class="rail-stat"><span class="rail-stat-label">Verifier</span><span class="rail-stat-value">Adversarial · ON</span></div>
         <div class="rail-stat"><span class="rail-stat-label">Mode</span><span class="rail-stat-value" id="stat-mode">EXAMINE · automated</span></div>
         <div class="rail-stat"><span class="rail-stat-label">Output</span><span class="rail-stat-value" id="stat-output">OSCAL AR · CSV · receipt</span></div>
 
@@ -2664,7 +2663,7 @@ html,body{
           <div id="idle-state" class="idle-state">
             <div class="idle-glyph">▸</div>
             <h3 id="idle-title">Engine is idle</h3>
-            <p id="idle-copy">Select an SSP from the rail and press <strong style="color:var(--vermillion)">Run assessment</strong>. The deterministic engine ingests, retrieves, adjudicates, verifies, and exports.</p>
+            <p id="idle-copy">Select an SSP from the rail and press <strong style="color:var(--vermillion)">Run assessment</strong>. The deterministic engine ingests, retrieves, evaluates, and exports.</p>
           </div>
 
           <!-- Running / done state -->
@@ -2757,7 +2756,7 @@ html,body{
 
 <div class="demo-disclaimer">
   <div class="demo-disclaimer-inner">
-    <strong>&sect;01 Initial Assessment</strong> runs the real deterministic engine in your browser: its verdicts, gate tallies, defensibility scores and reproducibility receipt are computed from the document set you select or upload, every finding cites the file it came from, and its console reports only what was computed &mdash; files parsed or refused, objectives adjudicated, gate tallies. It is automated EXAMINE preparation; INTERVIEW and TEST are not performed. <strong>The other eight sections are guided walkthroughs</strong> built on an internal reference portfolio &mdash; they illustrate the workflow, and their figures are illustrative rather than computed. Nothing here is a FedRAMP PMO endorsement, and no output substitutes for a formal 3PAO assessment.
+    <strong>&sect;01 Initial Assessment</strong> runs the real deterministic engine in your browser: its verdicts, gate tallies, defensibility scores and reproducibility receipt are computed from the document set you select or upload, every finding cites the file it came from, and its console reports only what was computed &mdash; files parsed or refused, objectives evaluated, gate tallies. It is automated EXAMINE preparation; INTERVIEW and TEST are not performed. <strong>The other eight sections are guided walkthroughs</strong> built on an internal reference portfolio &mdash; they illustrate the workflow, and their figures are illustrative rather than computed. Nothing here is a FedRAMP PMO endorsement, and no output substitutes for a formal 3PAO assessment.
   </div>
 </div>
 
@@ -2782,13 +2781,13 @@ html,body{
   <div class="colophon-inner">
     <div>
       <div class="colophon-brand">SPARK<span>AE</span></div>
-      <div class="colophon-tagline">Neither side built it. Neither side controls it. The same engine, the same rules, the same standard — applied consistently across every assessment.</div>
+      <div class="colophon-tagline">Deterministic: the same engine, the same rules, the same standard, applied consistently on every run.</div>
     </div>
     <div class="colophon-refs">
       Built on
       <span>NIST SP 800-53 Rev5</span>
       <span>NIST SP 800-53A Rev5</span>
-      <br>Fields follow
+      <br>Field names are drawn from
       <span>FedRAMP SAR Template Rev5</span>
       <span>FedRAMP POA&amp;M Template</span>
       <span>FedRAMP ConMon Strategy Guide (Rev5)</span>
@@ -3732,10 +3731,10 @@ const USE_CASES = {
     // The walkthrough stage list is only used when the engine script failed to
     // load; a real run renders liveStages and narrates nothing it did not compute.
     stages: ['SSP & Appendices', 'Plans (CP/IR)', 'Policies & Procedures', 'Inventory & Boundary', 'Scans & Pen Test', 'SAR Output'],
-    liveStages: ['Parse package', 'Index evidence', 'Adjudicate objectives', 'Gate tallies', 'Report & receipt'],
+    liveStages: ['Parse package', 'Index evidence', 'Evaluate objectives', 'Gate tallies', 'Report & receipt'],
     runBtnLabel: 'Run assessment',
     idleTitle: 'Engine is idle',
-    idleCopy: 'Select the sample SSP or upload a package, choose the profile and the assessment date, and press <strong style="color:var(--vermillion)">Run assessment</strong>. The deterministic engine parses the files in your browser, indexes the evidence, and adjudicates every <strong style="color:var(--vermillion)">Determine if</strong> objective in the profile through seven recorded gates. The console shows only what was computed: files parsed and refused, objectives adjudicated, gate tallies, verdicts, and the reproducibility receipt. It is automated EXAMINE preparation — INTERVIEW and TEST are not performed and stay with the assessor. Nothing leaves this page.',
+    idleCopy: 'Select the sample SSP or upload a package, choose the profile and the assessment date, and press <strong style="color:var(--vermillion)">Run assessment</strong>. The deterministic engine parses the files in your browser, indexes the evidence, and evaluates every <strong style="color:var(--vermillion)">Determine if</strong> objective in the profile using seven recorded gates of text and date rules. The console shows only what was computed: files parsed and refused, objectives evaluated, gate tallies, verdicts, and the reproducibility receipt. It is automated EXAMINE preparation — INTERVIEW and TEST are not performed and stay with the assessor. Nothing leaves this page.',
     railOutput: 'OSCAL AR · CSV · receipt',
     railMode: 'EXAMINE · automated',
     exports: ['OSCAL AR', 'Findings CSV', 'RET CSV', 'POA&amp;M CSV', 'TCW CSV', 'Receipt'],
@@ -3744,7 +3743,7 @@ const USE_CASES = {
     stages: ['Intake', 'Classification', 'SLA mapping', 'Aging', 'Reconciliation', 'Output'],
     runBtnLabel: 'Run ConMon cycle',
     idleTitle: 'ConMon engine is idle',
-    idleCopy: 'Select an SSP and press <strong style="color:var(--vermillion)">Run ConMon cycle</strong>. This section is a guided walkthrough over authored sample data — it does not run the assessment engine, and nothing it shows was adjudicated from evidence. It steps through the shape of a monthly ConMon cycle: scan output by type (OS · Web App · Database · Container per RA-5), authenticated-scan coverage (RA-5(5) · 10% unauthenticated triggers DFR), the FedRAMP RA-5(d) SLA classes (Critical/High 30d · Moderate 90d · Low 180d), aging vulnerabilities and Deviation Request candidates, the AO escalation chain (DFR → CAP → Suspension → Revocation), and the deliverables a cycle produces. With a package uploaded, the walkthrough names its files and shows only what the upload panel parsed from scan CSVs; every other figure reads <em>not parsed</em>.',
+    idleCopy: 'Select an SSP and press <strong style="color:var(--vermillion)">Run ConMon cycle</strong>. This section is a guided walkthrough over authored sample data — it does not run the assessment engine, and nothing it shows was evaluated from evidence. It steps through the shape of a monthly ConMon cycle: scan output by type (OS · Web App · Database · Container per RA-5), authenticated-scan coverage (RA-5(5) · 10% unauthenticated triggers DFR), the FedRAMP RA-5(d) SLA classes (Critical/High 30d · Moderate 90d · Low 180d), aging vulnerabilities and Deviation Request candidates, the AO escalation chain (DFR → CAP → Suspension → Revocation), and the deliverables a cycle produces. With a package uploaded, the walkthrough names its files and shows only what the upload panel parsed from scan CSVs; every other figure reads <em>not parsed</em>.',
     railOutput: 'ConMon Report + POA&M + VDR',
     railMode: 'CONMON · MONTHLY',
     exports: ['ConMon Monthly Report', 'POA&amp;M Update', 'VDR Bundle', 'OSCAL ConMon'],
@@ -3753,7 +3752,7 @@ const USE_CASES = {
     stages: ['Intake', 'Readiness', 'Rotation', 'Re-test', 'Carry-forward', 'Output'],
     runBtnLabel: 'Run annual reassessment',
     idleTitle: 'Annual engine is idle',
-    idleCopy: 'Select an SSP and press <strong style="color:var(--vermillion)">Run annual reassessment</strong>. This section is a guided walkthrough over authored sample data — it does not run the assessment engine, and nothing it shows was adjudicated from evidence. It steps through the FedRAMP Annual Assessment per <strong style="color:var(--vermillion)">fedramp.gov</strong> Annual Assessment Guidance (Rev5): the pre-assessment readiness check (SSP + appendices update, POA&amp;M + Inventory refresh, Section 5 Annual Assessment Control Selection Worksheet — core controls + ⅓ of remaining + prior-year findings), the IRP test report (verified by IA), the CP functional test report (verified by IA), the annual penetration test per FedRAMP Pen Test Guidance v3.0, and ConMon evaluation including leveraged-system Rev4→Rev5 gap analysis, ending at the shape of a SAR with a re-test cohort, carry-forward and closure validation.',
+    idleCopy: 'Select an SSP and press <strong style="color:var(--vermillion)">Run annual reassessment</strong>. This section is a guided walkthrough over authored sample data — it does not run the assessment engine, and nothing it shows was evaluated from evidence. It steps through the FedRAMP Annual Assessment per <strong style="color:var(--vermillion)">fedramp.gov</strong> Annual Assessment Guidance (Rev5): the pre-assessment readiness check (SSP + appendices update, POA&amp;M + Inventory refresh, Section 5 Annual Assessment Control Selection Worksheet — core controls + ⅓ of remaining + prior-year findings), the IRP test report (verified by IA), the CP functional test report (verified by IA), the annual penetration test per FedRAMP Pen Test Guidance v3.0, and ConMon evaluation including leveraged-system Rev4→Rev5 gap analysis, ending at the shape of a SAR with a re-test cohort, carry-forward and closure validation.',
     railOutput: 'AAR + POA&M + OSCAL Annual',
     railMode: 'ANNUAL · CORE + ⅓',
     exports: ['Annual Assessment Report', 'POA&amp;M Update', 'Section 5 Control Selection Worksheet', 'OSCAL Annual'],
@@ -3762,7 +3761,7 @@ const USE_CASES = {
     stages: ['Intake', 'Classify', 'Impact', 'Re-test', 'Delta', 'Output'],
     runBtnLabel: 'Run SCR review',
     idleTitle: 'SCR engine is idle',
-    idleCopy: 'Select an SSP and press <strong style="color:var(--vermillion)">Run SCR review</strong>. This section is a guided walkthrough over authored sample data — it does not run the assessment engine, and nothing it shows was adjudicated from evidence. It steps through a Significant Change Request: classification under FedRAMP RFC-0007 (Routine Recurring · Adaptive · Transformative · Impact Categorization), the affected controls, the differential re-test scope, the risk delta, and the shape of the SCN package.',
+    idleCopy: 'Select an SSP and press <strong style="color:var(--vermillion)">Run SCR review</strong>. This section is a guided walkthrough over authored sample data — it does not run the assessment engine, and nothing it shows was evaluated from evidence. It steps through a Significant Change Request: classification under FedRAMP RFC-0007 (Routine Recurring · Adaptive · Transformative · Impact Categorization), the affected controls, the differential re-test scope, the risk delta, and the shape of the SCN package.',
     railOutput: 'SCR Decision + Impact + OSCAL Δ',
     railMode: 'SCN · ADAPTIVE/TRANSFORMATIVE',
     exports: ['SCR Decision Memo', 'SCR Impact Assessment', 'POA&amp;M Update', 'OSCAL Delta'],
@@ -3780,7 +3779,7 @@ const USE_CASES = {
     stages: ['Intake', 'Discovery', 'Validation', 'Persistence', 'Cadence', 'Output'],
     runBtnLabel: 'Run KSI validation',
     idleTitle: 'KSI engine is idle',
-    idleCopy: 'Select an SSP and press <strong style="color:var(--vermillion)">Run KSI validation</strong>. This section is a guided walkthrough over authored sample data — it does not run the assessment engine, and nothing it shows was adjudicated from evidence. It steps through a FedRAMP 20x Key Security Indicator validation flow against the ten KSI themes in the FedRAMP Consolidated Rules for 2026 (CED · CMT · CNA · IAM · INR · MLA · PIY · RPL · SCR · SVC): the 46 indicators, the automated validation CR26 asks providers to supply per KSI (FRC-CSX-VVK: at least one automated method per KSI for Class B, at least two for Class C), the verification cadences for machine-based information resources (every 7 days for Class B, VDR-TFR-MVX) and non-machine-based information resources (every 3 months, VDR-TFR-NMV), and the shape of the KSI evidence package. FedRAMP 20x support is not part of this product and is not sold.',
+    idleCopy: 'Select an SSP and press <strong style="color:var(--vermillion)">Run KSI validation</strong>. This section is a guided walkthrough over authored sample data — it does not run the assessment engine, and nothing it shows was evaluated from evidence. It steps through a FedRAMP 20x Key Security Indicator validation flow against the ten KSI themes in the FedRAMP Consolidated Rules for 2026 (CED · CMT · CNA · IAM · INR · MLA · PIY · RPL · SCR · SVC): the 46 indicators, the automated validation CR26 asks providers to supply per KSI (FRC-CSX-VVK: at least one automated method per KSI for Class B, at least two for Class C), the verification cadences for machine-based information resources (every 7 days for Class B, VDR-TFR-MVX) and non-machine-based information resources (every 3 months, VDR-TFR-NMV), and the shape of the KSI evidence package. FedRAMP 20x support is not part of this product and is not sold.',
     railOutput: 'KSI Package + Evidence Trail',
     railMode: 'KSI · 20x CR26',
     exports: ['KSI Validation Package', 'Automation Coverage Report', 'Persistent Evidence', 'OSCAL Validations'],
@@ -4509,7 +4508,7 @@ function renderUploadStatus(pkg) {
     '<div class="upload-row" style="display:block;opacity:.72;line-height:1.5;padding-top:6px">' +
     'Found by file name and by a shallow scan of contents — OSCAL document type, scan rows, ' +
     'text markers. This is what the package appears to contain; <strong>it is not an ' +
-    'assessment</strong>. Every objective is adjudicated from document text when you run, and a ' +
+    'assessment</strong>. Every objective is evaluated from document text when you run, and a ' +
     'missing artifact here does not by itself produce a finding.</div>';
 
   // Show top 12 files; collapse remainder into a count
@@ -5358,7 +5357,7 @@ function logWalkthroughNotice() {
   const engineUp = !!window.SparkAEEngine && typeof CATALOG !== 'undefined';
   const live = engineUp ? ' · §01 Initial Assessment is the live engine and reads your evidence' : '';
   const body = (selected === 'custom')
-    ? 'guided walkthrough · this is an uploaded package: the walkthrough names its files and shows only what the upload panel parsed from scan output — anything it did not read says \'not parsed\' — and nothing here is adjudicated from the package\'s contents' + live
+    ? 'guided walkthrough · this is an uploaded package: the walkthrough names its files and shows only what the upload panel parsed from scan output — anything it did not read says \'not parsed\' — and nothing here is evaluated from the package\'s contents' + live
     : 'guided walkthrough over authored sample data · figures are authored, not computed from evidence' + live;
   log('00:00.0', 'init', [key('walkthrough'), ' · ' + body], 'warn');
 }
@@ -5777,7 +5776,7 @@ async function runInitialWalkthrough(sample) {
   setStatus('◆ SAR OUTPUT · OSCAL SAR · POA&M · Evidence map · Defensibility');
   log('00:57.0', 'out', 'aggregating findings across all 6 review stages · per-DIF verdicts assembled');
   await wait(400);
-  log('00:58.4', 'out', 'running 7 deterministic adjudication gates · evidence presence · concept coverage · ODP resolution · approval validation · evidence strength · contradiction detection · temporal coherence');
+  log('00:58.4', 'out', 'running 7 recorded gates of text and date rules · evidence presence · concept coverage · ODP resolution · approval validation · evidence strength · contradiction detection · temporal coherence');
   await wait(500);
   // Animate gates. On a live-engine run these are real tallies: a gate is
   // marked pass only if a majority of the objectives that reached it passed.
@@ -9244,7 +9243,7 @@ function examineStatement(f) {
   const per = sec ? ' at ' + sec : '';
   const cited = docs.join(', ');
   if (f.status === 'Satisfied') {
-    const base = 'The engine examined ' + cited + ' and its seven gates passed' + per + ' for this objective: ' + req + '.';
+    const base = 'The engine examined ' + cited + ' and its seven recorded gates of text and date rules passed' + per + ' for this objective: ' + req + '.';
     // A Satisfied the engine itself flagged does not get a sentence that reads
     // like a clean one.
     return f.review_required
@@ -9385,7 +9384,7 @@ async function runInitialLive(sample) {
   for (const name of corpus.parsed) log(ts(), 'read', ['parsed ', key(name)], 'ok');
   for (const sk of corpus.skipped) log(ts(), 'read', ['✗ refused ', key(sk.name), ' · ' + sk.reason], 'warn');
   if (!corpus.chunks.length) {
-    log(ts(), 'stop', 'no readable evidence: every file was refused · the run stops here rather than adjudicate against nothing', 'warn');
+    log(ts(), 'stop', 'no readable evidence: every file was refused · the run stops here rather than evaluating against nothing', 'warn');
     // A refusal that names no way forward is a dead end, and the format most
     // real packages arrive in — PDF — lands here every time. Say what this
     // build does read, where the other formats are handled, and what to do
@@ -9416,9 +9415,9 @@ async function runInitialLive(sample) {
 
   // ── 3 · Adjudicate ──
   setStage(3);
-  setStatus('◆ ADJUDICATE · ' + counts.objectives + ' objectives · 7 recorded gates each');
+  setStatus('◆ EVALUATE · ' + counts.objectives + ' objectives · 7 recorded gates each');
   const run = await runEngine(corpus, baseline, asOfDay, (n, total) => {
-    setStatus('◆ ADJUDICATE · ' + n + ' / ' + total + ' objectives');
+    setStatus('◆ EVALUATE · ' + n + ' / ' + total + ' objectives');
   });
   ENGINE_LAST_RUN = run;
   const d = run.summary;
@@ -9426,7 +9425,7 @@ async function runInitialLive(sample) {
     log(ts(), 'adj', fam.id + ' · ' + fam.name + ' · ' + fam.total + ' objectives · ' + fam.sat + ' SAT · ' + fam.ots + ' OTS' + (fam.nr ? ' · ' + fam.nr + ' NR' : ''), fam.ots + fam.nr > fam.sat ? 'warn' : 'ok');
     await wait(40);
   }
-  log(ts(), 'adj', run.raw.length + ' objectives adjudicated · Satisfied ' + d.sat + ' · Other Than Satisfied ' + d.ots + ' · Not Reviewed ' + d.nr, 'ok');
+  log(ts(), 'adj', run.raw.length + ' objectives evaluated · Satisfied ' + d.sat + ' · Other Than Satisfied ' + d.ots + ' · Not Reviewed ' + d.nr, 'ok');
   if (run.reviewCount) log(ts(), 'adj', [run.reviewCount + ' Satisfied result(s) fall below the evidence-support floors and are flagged ', key('review required')], 'warn');
   await wait(200);
 
@@ -9485,7 +9484,7 @@ function renderInitialSummaryLive(run) {
       <span class="sar-section-total">${total} objectives · ${satPct}% satisfied · FedRAMP ${run.baseline}</span>
     </div>
     <div class="verdict-summary">
-      <div class="verdict-cell sat"><div class="num" id="live-r-sat">0</div><div class="lbl">Satisfied</div><div class="sub">all 7 gates passed</div></div>
+      <div class="verdict-cell sat"><div class="num" id="live-r-sat">0</div><div class="lbl">Satisfied</div><div class="sub">all 7 recorded gates passed</div></div>
       <div class="verdict-cell ots"><div class="num" id="live-r-ots">0</div><div class="lbl">Other Than Sat</div><div class="sub">a gate failed · → RET</div></div>
       <div class="verdict-cell nr"><div class="num" id="live-r-nr">0</div><div class="lbl">Not Reviewed</div><div class="sub">no evidence above threshold</div></div>
       <div class="verdict-cell na"><div class="num" id="live-r-review">0</div><div class="lbl">Review required</div><div class="sub">Satisfied below support floors</div></div>

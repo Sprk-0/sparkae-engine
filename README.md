@@ -6,7 +6,7 @@
 Open `demo-standalone.html`. No build, no server, no network.
 
 SparkAE reads an assessment package, evaluates every “Determine if”
-objective through seven deterministic gates, and shows precisely what
+objective using seven recorded gates of text and date rules, and shows what
 the evidence supports, contradicts, or fails to prove. Interview and
 Test stay with the assessor. This repository is served as-is by Netlify
 at **https://sparkae.ai** and is maintained here (see *How this
@@ -28,7 +28,7 @@ a number from it.
 
 | Ships in this repository (Apache-2.0) | Ships only in the SparkAE server product (commercial) |
 |---|---|
-| `demo-engine.js` — the deterministic 7-gate assessor: BM25 retrieval, concept coverage, evidence strength, ODP resolution, refutation / contradiction / draft detection, temporal coherence, determination | Multi-tenant API (`/v1/documents`, `/v1/assessments`), Postgres row-level security, hash-chained audit log |
+| `demo-engine.js` — the deterministic assessor with seven recorded gates of text and date rules: BM25 retrieval, concept coverage, evidence strength, ODP resolution, refutation / contradiction / draft detection, temporal coherence, determination | Multi-tenant API (`/v1/documents`, `/v1/assessments`), Postgres row-level security, hash-chained audit log |
 | `demo-standalone-catalog.js` — NIST SP 800-53A Rev 5 determination statements with FedRAMP baseline tags | PDF and XLSX text extraction; Nessus / ZAP scan ingestion into POA&M |
 | `demo-exports.js` — six builders: OSCAL 1.1.2 Assessment Results (JSON), findings CSV, RET CSV, POA&M CSV, TCW CSV, executive summary (text) — plus the reproducibility receipt | SAR / SAP DOCX, SRTM / CIS / CRM XLSX, OSCAL POA&M and the other server-side export formats |
 | `demo-standalone.html` — the live demo (§01 runs the engine above; §02–§09 are labelled walkthroughs), `demo-20x.html`, the site pages, self-hosted fonts, per-page CSP | Optional LLM modes, integrations, the assessor console, ten analytical services |
@@ -66,7 +66,7 @@ remain with the assessor.
 
 ## The engine
 
-Every determination statement passes through seven recorded gates, in order:
+Every determination statement is checked using seven recorded gates, in order:
 
 | # | Gate | Sub-checks |
 |---|------|-----------|
