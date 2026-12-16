@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SparkAE — Every determination traced to evidence</title>
-<meta name="description" content="SparkAE reads an assessment package, evaluates every &quot;Determine if&quot; objective through seven deterministic gates, and shows the evidence passage the engine used for each verdict, with flags where support is weak or contradicted. Interview and Test stay with the assessor. The browser demo runs in your tab and uploads nothing. Try it on a sample package in the browser.">
+<meta name="description" content="SparkAE reads an assessment package, evaluates every &quot;Determine if&quot; objective through seven recorded gates of text and date rules, and shows the evidence passage the engine used for each verdict, with flags where support is weak or contradicted. Interview and Test stay with the assessor. The browser demo runs in your tab and uploads nothing. Try it on a sample package in the browser.">
 <link rel="canonical" href="https://sparkae.ai/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F1419'/%3E%3Cpath d='M16 5L25 16L16 27L7 16Z' fill='%23B23A1C'/%3E%3C/svg%3E">
 <!-- Open Graph / social cards -->
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="SparkAE">
 <meta property="og:url" content="https://sparkae.ai/">
 <meta property="og:title" content="SparkAE — Every determination traced to evidence">
-<meta property="og:description" content="SparkAE reads an assessment package, evaluates every &quot;Determine if&quot; objective through seven deterministic gates, and shows the evidence passage the engine used for each verdict, with flags where support is weak or contradicted. Interview and Test stay with the assessor. The browser demo runs in your tab and uploads nothing. Try it on a sample package in the browser.">
+<meta property="og:description" content="SparkAE reads an assessment package, evaluates every &quot;Determine if&quot; objective through seven recorded gates of text and date rules, and shows the evidence passage the engine used for each verdict, with flags where support is weak or contradicted. Interview and Test stay with the assessor. The browser demo runs in your tab and uploads nothing. Try it on a sample package in the browser.">
 <!-- The social card is a real 1200x630 image: a link shared to LinkedIn or Slack
      otherwise renders as a bare text row. It is rendered from og-card.src.html
      in the private repository and copied into static/ here; its numbers mirror
@@ -21,12 +21,12 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SparkAE: every determination, traced to evidence. 410 controls, 1,429 objectives, FedRAMP High baseline, 7 deterministic gates.">
+<meta property="og:image:alt" content="SparkAE: every determination, traced to evidence. 410 controls, 1,429 objectives, FedRAMP High baseline, 7 recorded gates of text and date rules.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sparkae.ai/static/og-card.png">
-<meta name="twitter:image:alt" content="SparkAE: every determination, traced to evidence. 410 controls, 1,429 objectives, FedRAMP High baseline, 7 deterministic gates.">
+<meta name="twitter:image:alt" content="SparkAE: every determination, traced to evidence. 410 controls, 1,429 objectives, FedRAMP High baseline, 7 recorded gates of text and date rules.">
 <meta name="twitter:title" content="SparkAE — Every determination traced to evidence">
-<meta name="twitter:description" content="SparkAE reads an assessment package, evaluates every &quot;Determine if&quot; objective through seven deterministic gates, and shows the evidence passage the engine used for each verdict, with flags where support is weak or contradicted. Interview and Test stay with the assessor. The browser demo runs in your tab and uploads nothing. Try it on a sample package in the browser.">
+<meta name="twitter:description" content="SparkAE reads an assessment package, evaluates every &quot;Determine if&quot; objective through seven recorded gates of text and date rules, and shows the evidence passage the engine used for each verdict, with flags where support is weak or contradicted. Interview and Test stay with the assessor. The browser demo runs in your tab and uploads nothing. Try it on a sample package in the browser.">
 <link rel="stylesheet" href="ae-editorial.css" integrity="sha384-LpArB623wEGstWRRsUAdaIEdseKGnJc7mC4VMyxXzHHkZIOn3+YEwJUfpv007dcZ" crossorigin="anonymous">
 <style>
 
@@ -218,7 +218,7 @@ svg.ico{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:n
     <div>
       <div class="hero-badge fade-up"><span class="dot"></span> Deterministic Examine engine · runs inside your boundary</div>
       <h1 class="fade-up fade-up-1">Every determination, traced to evidence. <em>Every objective, every citation.</em></h1>
-      <p class="lede fade-up fade-up-2">SparkAE reads an assessment package, evaluates every &ldquo;Determine if&rdquo; objective through seven deterministic gates, and shows precisely what the evidence supports, contradicts, or fails to prove. Interview and Test stay with the assessor. <strong>No black box. The browser demo runs in this tab and uploads nothing; the server edition is built to run inside your boundary with no outbound calls by default.</strong></p>
+      <p class="lede fade-up fade-up-2">SparkAE reads an assessment package, evaluates every &ldquo;Determine if&rdquo; objective through seven recorded gates of text and date rules, and shows what the evidence supports, contradicts, or fails to prove. Interview and Test stay with the assessor. <strong>No black box. The browser demo runs in this tab and uploads nothing; the server edition is built to run inside your boundary with no outbound calls by default.</strong></p>
       <div class="ctas fade-up fade-up-3">
         <a class="btn btn-primary" href="demo-standalone.html">Run the engine on the sample package →</a>
         <a class="btn btn-ghost" href="#cta">Request a fit call</a>
@@ -226,7 +226,7 @@ svg.ico{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:n
       <p class="fine fade-up fade-up-3">Sample package · no signup · nothing uploaded · runs in your browser</p>
       <p class="preview-note fade-up fade-up-3">
         <span class="tag">Public preview</span>
-        <span><strong>This build runs the engine, not a recording.</strong> It reads the documents you give it and computes every determination in the baseline. Those determinations are automated EXAMINE preparation an assessor checks, not an authorization decision, and their accuracy rests on a small published case set rather than on real authorization packages — what the engine gets wrong is published beside what it gets right: <a href="https://github.com/Sprk-0/sparkae-engine/tree/main/tests/benchmark" rel="noopener">the accuracy benchmark →</a>. This describes the public build in this repository, not the commercial server product.</span>
+        <span><strong>This build runs the engine, not a recording.</strong> It reads the documents you give it and computes every determination in the baseline. Those determinations are automated EXAMINE preparation an assessor checks, not an authorization decision, and their accuracy rests on a small published case set rather than on real authorization packages — what the engine gets wrong is published beside what it gets right: <a href="https://github.com/Sprk-0/sparkae-engine/tree/main/tests/benchmark" rel="noopener">the published benchmark case set →</a>. This describes the public build in this repository, not the commercial server product.</span>
       </p>
       <div class="chips fade-up fade-up-4">
         <span class="chip accent">NIST SP 800-53A Rev 5</span>
@@ -282,7 +282,7 @@ svg.ico{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:n
       <div class="stat"><div class="num">410</div><div class="label">Controls · FedRAMP High profile</div></div>
       <div class="stat"><div class="num">1,429</div><div class="label">"Determine if" objectives · FedRAMP High baseline (410 controls)</div></div>
       <div class="stat"><div class="num">981</div><div class="label">Objectives the browser demo assesses · FedRAMP Low</div></div>
-      <div class="stat"><div class="num">7</div><div class="label">Deterministic gates per objective</div></div>
+      <div class="stat"><div class="num">7</div><div class="label">Recorded gates of text and date rules per objective</div></div>
     </div>
   </div>
 </section>
@@ -304,7 +304,7 @@ svg.ico{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:n
       <a href="demo-standalone.html">
         <span class="eyebrow">For cloud service providers</span>
         <h3>See which objectives fail <em>before the assessor does.</em></h3>
-        <p>Run your package against the same rules the assessor will use, before you pay for the assessor. Fix what the evidence cannot prove, then submit once.</p>
+        <p>Run your package against the same rules the assessor will use, before the assessor reviews it. Fix what the evidence cannot prove, then submit once.</p>
         <span class="go">Run it on the sample package →</span>
       </a>
     </div>
@@ -316,7 +316,7 @@ svg.ico{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:n
   <div class="container">
     <div class="hx-head">
       <div class="section-title">Upload. Assess. Export. <em>Every objective, every citation.</em></div>
-      <div class="section-sub">The evaluation a senior assessor performs, automated and reproducible. Examine only.</div>
+      <div class="section-sub">The Examine pass an assessor performs, automated and reproducible. Examine only.</div>
     </div>
     <div class="hx-rail">
       <div><h4>Upload</h4><p>Browser demo: <code>.zip</code>, <code>.docx</code>, <code>.txt</code>, <code>.md</code>, <code>.csv</code>, <code>.json</code>, <code>.xml</code>, <code>.nessus</code>. PDF and XLSX text extraction is a server-product feature and is refused here, not guessed.</p></div>
@@ -343,7 +343,7 @@ svg.ico{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:n
       <span class="n">§01</span>
       <span>
         <span class="t">Initial assessment</span><span class="badge">Live engine</span>
-        <span class="s">SSP → determinations. Seven gates over every objective in the baseline, each verdict citing the evidence passage the engine used, and OSCAL 1.1.2 plus CSV exports built from that run. Runs in your browser on the sample package or one you drop in — nothing is uploaded.</span>
+        <span class="s">SSP → determinations. Seven recorded gates of text and date rules over every objective in the baseline, each verdict citing the evidence passage the engine used, and OSCAL 1.1.2 plus CSV exports built from that run. Runs in your browser on the sample package or one you drop in — nothing is uploaded.</span>
       </span>
       <span class="go">Run it →</span>
     </a>
@@ -355,13 +355,13 @@ svg.ico{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:n
 <section class="hx-sec" id="why">
   <div class="container">
     <div class="hx-head">
-      <div class="section-title">Why deterministic matters. <em>Why a CUI program can use it at all.</em></div>
+      <div class="section-title">Why deterministic matters. <em>Running inside your boundary.</em></div>
       <div class="section-sub">Cloud-native tools cannot follow you inside the boundary. This one does not need to.</div>
     </div>
     <div class="hx-why">
       <div><div class="h">Deterministic</div><div class="b">No wall-clock in the verdict path, no randomness, no model drift. The same evidence, catalog, ruleset and assessment date yield the same determinations on any machine, on any day — and every run emits a reproducibility receipt naming those inputs and the resulting verdict digest. Exports derive their identifiers and timestamps from that receipt, so they are byte-identical too.</div></div>
       <div><div class="h">Zero data out</div><div class="b">The default install makes no outbound calls: no HTTP, no DNS, no CDN, no telemetry. CUI never transits a vendor cloud because there is none in the path. Nothing leaves the network unless you turn that on. Whether a given deployment is suitable for CUI still depends on how you deploy and accredit it: the software supports the boundary, it does not confer the authorization.</div></div>
-      <div><div class="h">Satisfied has to clear published floors</div><div class="b">A Satisfied verdict requires all seven gates to pass — evidence above the retrieval threshold, concept coverage at or above 40%, traceable references, resolved ODPs, no contradiction, temporal currency — and those thresholds are constants hashed into the ruleset digest, so the bar is published with every result. The floors are lexical: retrieval matches words, not subject matter, and evidence that clears them can still fail to address the objective. Every determination is a draft for an assessor to adopt, override or reject.</div></div>
+      <div><div class="h">Satisfied has to clear published floors</div><div class="b">A Satisfied verdict requires all seven recorded gates of text and date rules to pass: evidence above the retrieval threshold, concept coverage at or above 40%, traceable references, resolved ODPs, no contradiction, temporal currency — and those thresholds are constants hashed into the ruleset digest, so the bar is published with every result. The floors are lexical: retrieval matches words, not subject matter, and evidence that clears them can still fail to address the objective. Every determination is a draft for an assessor to adopt, override or reject.</div></div>
       <div><div class="h">Machine-readable</div><div class="b">Native OSCAL 1.1.2 assessment-results, validated against the vendored NIST 1.1.2 schema on every build. The POA&amp;M this build writes is CSV; OSCAL POA&amp;M is a server-product export. Structured from the start, whatever shape the mandate takes.</div></div>
     </div>
     <p class="hx-trust"><strong>This site loads no trackers, no analytics, and no third-party scripts or fonts.</strong> The engine, by default, makes no outbound calls. The browser demo assesses the package on your machine and uploads nothing.</p>
@@ -372,16 +372,16 @@ svg.ico{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:n
 <section class="hx-sec warm" id="criteria">
   <div class="container">
     <div class="hx-head">
-      <div class="section-title">What a pilot has to prove. <em>Success criteria, not benchmarks.</em></div>
-      <div class="section-sub">We do not publish customer results yet. These are the measures a 30-day pilot is scored against — on your package, in your environment, with your reviewers keeping the numbers.</div>
+      <div class="section-title">What a pilot would need to show. <em>Proposed criteria, not benchmarks.</em></div>
+      <div class="section-sub">We do not publish customer results yet. If a pilot runs, these are the measures it would be scored against, on your package, in your environment, with your reviewers keeping the numbers.</div>
     </div>
     <div class="hx-crit">
       <div><div class="h">Coverage</div><div class="b">Every objective in the baseline receives a verdict with a citation: <strong>981</strong> at Low, <strong>1,307</strong> at Moderate, <strong>1,429</strong> at High. Nothing sampled, nothing skipped.</div></div>
       <div><div class="h">Blockers surfaced before submission</div><div class="b">Other-Than-Satisfied objectives ranked by gap type, each with the passage and the correction — compared against what your reviewers find by hand.</div></div>
       <div><div class="h">Rerun after a document change</div><div class="b">A full rerun on the revised package, and a diff of what changed, measured in <strong>minutes</strong> on your hardware.</div></div>
-      <div><div class="h">First-pass Examine labor</div><div class="b">Senior-reviewer hours on the Examine pass, before and during the pilot. You keep the timesheet; the pilot report states the delta you measured.</div></div>
+      <div><div class="h">First-pass Examine labor</div><div class="b">Senior-reviewer hours on the Examine pass, before and during a pilot. You would keep the timesheet, and a pilot report would state the delta you measured.</div></div>
       <div><div class="h">Reproducibility</div><div class="b">The same package produces the same verdicts on a second machine on a different day, checked by hashing the assessment-results export.</div></div>
-      <div><div class="h">Fit with your stack</div><div class="b">Findings reach the tool you already run as OSCAL or CSV files it imports, without a second system of record. Whether a given tool accepts them is tested in the pilot, not assumed.</div></div>
+      <div><div class="h">Fit with your stack</div><div class="b">Findings reach the tool you already run as OSCAL or CSV files it imports, without a second system of record. Whether a given tool accepts them would be tested in a pilot, not assumed.</div></div>
     </div>
   </div>
 </section>
@@ -398,7 +398,7 @@ svg.ico{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:n
       <div>
         <span class="eyebrow">What it does</span>
         <h3>Reads evidence, not checklists</h3>
-        <p>Upload the package. The 7-gate engine traces each “Determine if” objective to the evidence passages the engine used and names the ones where it found none — with a confidence score and a defensibility grade.</p>
+        <p>Upload the package. The engine, with its seven recorded gates of text and date rules, traces each “Determine if” objective to the evidence passages the engine used and names the ones where it found none — with a confidence score and a defensibility grade.</p>
       </div>
       <div>
         <span class="eyebrow">Profiles today</span>
@@ -407,8 +407,8 @@ svg.ico{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:n
       </div>
       <div>
         <span class="eyebrow">Whose tool it is</span>
-        <h3>Neither side’s instrument</h3>
-        <p>Not the provider’s self-assessment tool, not the assessor’s in-house one. It reads the package rather than the running system: it retrieves, applies seven gates, and exports what it decided and why; your GRC tool tracks.</p>
+        <h3>Reads the package, not the running system</h3>
+        <p>Built and maintained by ONE Solution Cyber. It reads the package rather than the running system: it retrieves, applies seven recorded gates of text and date rules, and exports what it decided and why; your GRC tool tracks.</p>
       </div>
     </div>
   </div>
@@ -422,14 +422,14 @@ svg.ico{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:n
       <div class="inner">
         <div class="hx-head" id="modes">
           <div class="section-title">Three deployment modes. <em>You choose what leaves your network.</em></div>
-          <div class="section-sub">These install lines are the commercial server product. This Apache-2.0 repository has no Python package — <code>pip install .</code> from this checkout does not work. LLM is always opt-in. When a model is on, it produces the determination directly; the 7-gate engine does not run alongside it.</div>
+          <div class="section-sub">These install lines are the commercial server product. This Apache-2.0 repository has no Python package — <code>pip install .</code> from this checkout does not work. LLM is always opt-in. When a model is on, it produces the determination directly; the engine and its seven recorded gates of text and date rules do not run alongside it.</div>
         </div>
         <div class="modes-grid hx-modes">
           <div class="mode-card">
             <span class="mode-tag safe">Default · server product</span>
             <h3>Self-contained</h3>
             <div class="mode-sub">LLM_PROVIDER=none</div>
-            <p>The deterministic 7-gate engine with ten local analytical services. BM25 retrieval, optional local ChromaDB.</p>
+            <p>The deterministic engine, with seven recorded gates of text and date rules, and ten local analytical services. BM25 retrieval, optional local ChromaDB.</p>
             <ul class="mode-specs"><li><span>External calls</span><span>None</span></li><li><span>Install</span><span>server: pip install .</span></li></ul>
           </div>
           <div class="mode-card">
@@ -568,7 +568,7 @@ svg.ico{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:n
       </div>
     </div>
   </div>
-  <p class="hx-fine">SparkAE is independence-preserving assessment infrastructure. Where the target is FedRAMP it is <strong>not</strong> a FedRAMP Recognized independent assessment service (historically, a 3PAO), it does not replace one, and it does not make the authorization decision or issue the official Security Assessment Report or an Authorization to Operate. The recognized assessment service controls scope, testing, conclusions, overrides, and the final deliverables; the authorizing official makes the authorization decision. FedRAMP 20x support is not part of this product and is not sold. Licensing: the in-browser reference engine published at the Source link is Apache-2.0; the SparkAE server product is commercial software, licensed, not sold — federal buyers: commercial computer software under FAR 12.212 and DFARS 227.7202-1 through 227.7202-4, acquired under the licence customarily provided to the public.</p>
+  <p class="hx-fine">SparkAE is assessment-assist software. Where the target is FedRAMP it is <strong>not</strong> a FedRAMP Recognized independent assessment service (historically, a 3PAO), it does not replace one, and it does not make the authorization decision or issue the official Security Assessment Report or an Authorization to Operate. The recognized assessment service controls scope, testing, conclusions, overrides, and the final deliverables; the authorizing official makes the authorization decision. FedRAMP 20x support is not part of this product and is not sold. Licensing: the in-browser reference engine published at the Source link is Apache-2.0; the SparkAE server product is commercial software, licensed, not sold — federal buyers: commercial computer software under FAR 12.212 and DFARS 227.7202-1 through 227.7202-4, acquired under the licence customarily provided to the public.</p>
 </section>
 
 <!-- ══ FOOTER ══ -->
