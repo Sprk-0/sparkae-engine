@@ -66,7 +66,7 @@ remain with the assessor.
 
 ## The engine
 
-Every determination statement passes through seven recorded gates, in order:
+Every determination statement is checked using seven recorded gates, in order:
 
 | # | Gate | Sub-checks |
 |---|------|-----------|
