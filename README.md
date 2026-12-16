@@ -6,7 +6,7 @@
 Open `demo-standalone.html`. No build, no server, no network.
 
 SparkAE reads an assessment package, evaluates every “Determine if”
-objective through seven recorded gates of text and date rules, and shows what
+objective using seven recorded gates of text and date rules, and shows what
 the evidence supports, contradicts, or fails to prove. Interview and
 Test stay with the assessor. This repository is served as-is by Netlify
 at **https://sparkae.ai** and is maintained here (see *How this
