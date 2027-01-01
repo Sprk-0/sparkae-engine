@@ -1,38 +1,42 @@
-Lantern Cloud | Fictional review | Sample only
-These examples are authored for demonstration. They do not establish compliance or authorization.
+Lantern Cloud | EXAMINE walkthrough | Fictional records
+Fixed examples for discussion. The assessor makes the final determination.
 
-AC-2(g)  /  Account monitoring
-Satisfied
-Does the team monitor account use?
-Identity operations log  |  Entry 14  |  12 May 2026
-"The identity team checked user and service account activity and investigated two unusual sign-ins."
-The shift log names the team that reviewed account activity and records what happened to the two exceptions.
-Does the record cover every tenant?
-This entry covers production only. Ask for the other tenant logs before extending the finding.
-
-AU-6(b)  /  Audit reporting
-Other than satisfied
-Did the audit findings reach the incident lead?
-Audit handoff ticket  |  Ticket 08  |  14 May 2026
+AU-6(b) / Audit reporting
+Did the analyst report the findings to the incident lead?
+Lantern Cloud names the incident lead as the required recipient. Examine the reporting step for Ticket 08.
+Audit handoff ticket | Ticket 08 | Line 02 | 14 May 2026
 "The analyst closed the ticket without sending the findings to the incident lead."
-The team documented the event. The handoff ticket explicitly records that the designated recipient never received the findings.
-What would document the handoff?
-Request the sent notification or an acknowledgment from the incident lead, tied to this ticket. An open follow-up task leaves the original gap unresolved.
+Proposed finding - Other than satisfied
+The closed ticket documents a missed handoff.
+The word “closed” refers to the ticket. The words “without sending” show that the analyst skipped the reporting step.
+Follow-up - Check for a separate notification or acknowledgment tied to Ticket 08 before finalizing the finding.
 
-PE-2(a)  /  Facility access list
-Satisfied
-Is there an approved list for the server room?
-Facility access register  |  Room B  |  15 May 2026
+AC-2(g) / Account monitoring
+Did the team monitor account use during this production shift?
+Examine the morning shift on 12 May for the production tenant. The test tenant is outside this question.
+Identity operations log | Entry 14 | Line 02 | 12 May 2026
+"The identity team checked user and service account activity and investigated two unusual sign-ins."
+Proposed finding - Satisfied
+The shift log records a review and its follow-up.
+The log identifies the production tenant, shift and activity reviewed. It supports monitoring for that shift alone.
+Follow-up - Compare the log with the underlying sign-in events. Request separate evidence for other shifts or tenants.
+
+PE-2(a) / Facility access
+Did the site manager approve the May server room access list?
+Focus on approval of the Building B roster. Assigning badges and enforcing access are separate questions.
+Facility access register | Room B | Line 02 | 15 May 2026
 "The site manager approved the named access list for all six authorized staff on 15 May."
-The register identifies the room, the roster and the person who approved it. The extract omits individual staff names.
-Does approval prove badge enforcement?
-The roster shows authorization. To examine badge enforcement, compare the roster with current badge permissions in a separate review.
+Proposed finding - Satisfied
+The register documents approval for this room.
+The entry connects the approver, roster, location and date. It leaves open whether the door admits only those people.
+Follow-up - Check the signature and roster version. Compare the approved list with badge permissions separately.
 
-CP-9(a)  /  User data backups
-Not reviewed
-Were user data backups reviewed?
-Review scope memo  |  Section 3  |  18 May 2026
+CP-9(a) / User data backups
+Did the billing system back up user data on the agreed schedule?
+Lantern Cloud requires one billing user-data backup each night. The example covers 17 May only.
+Review scope memo | Section 3 | Line 02 | 18 May 2026
 "The review team deferred examination of user data backups to a separate recovery exercise."
-The memo records a scope decision. This example contains no conclusion about whether backups ran successfully.
-What should the next review cover?
-Confirm the systems and schedule in scope. Ask the recovery lead for dated backup job records covering the agreed period.
+Proposed finding - Not reviewed
+The team deferred this question.
+The memo sets the boundary of the review. It gives no basis for deciding whether a backup succeeded or failed.
+Follow-up - Confirm the agreed scope and obtain the billing job history for the recovery exercise.

@@ -20,9 +20,9 @@ function source(name) {
 const hash = (data, format = 'hex') => createHash('sha256').update(data).digest(format);
 const sample = 'demo-standalone.html';
 const pins = {
-  'demo-standalone.html': 'c5047d4f3f199ad4f5e2348f8f99cb9d6d9c213286e57c0b2965c337be19f819',
-  'lantern-findings.csv': '5c787d6a5671ddbd9aca2c0f2fa16402e6c9715e11acd0f8769a5563ef9a4797',
-  'lantern-review.txt': 'df76d7f86f1106e60c3d34587b3c549cc82b6623db118074fbb8e4377735da27'
+  'demo-standalone.html': '23e057526401a91a6a63752c1ba9f3f4b159fb7b8865f0a45e861b63a9b0245c',
+  'lantern-findings.csv': 'd6884b7a041a18782de88f8ff1761381e7176467b58ba76900f51f24a76f3064',
+  'lantern-review.txt': 'ff0dd5123a293261f1a79f08ef6daceb029ede9162bea4afba5c3ae109f96da9'
 };
 for (const [name, digest] of Object.entries(pins)) {
   const text = source('website/' + name).toString().replace(/\r\n/g, '\n');
