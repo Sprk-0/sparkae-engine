@@ -2,7 +2,8 @@
 
 [sparkae.ai](https://sparkae.ai) serves the static pages in `website/` and
 a small set of shared assets. The **interactive sample** presents four
-fictional Lantern Cloud findings. It accepts no uploads, runs no assessor
+fictional Lantern Cloud controls with three alternative records per control.
+It accepts no uploads, runs no assessor
 and provides two fixed sample downloads. The fit-call form on the homepage
 is separate from the sample.
 
