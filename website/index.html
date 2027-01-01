@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SparkAE — Review FedRAMP evidence and gaps</title>
+<meta name="description" content="Explore four fictional findings, read the cited passages and compare them with the reviewer’s notes. Ask about a private SparkAE evaluation for your FedRAMP review.">
+<link rel="canonical" href="https://sparkae.ai/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F1419'/%3E%3Cpath d='M16 5L25 16L16 27L7 16Z' fill='%23B23A1C'/%3E%3C/svg%3E">
+<!-- Open Graph / social cards -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SparkAE">
+<meta property="og:url" content="https://sparkae.ai/">
+<meta property="og:title" content="SparkAE — Review FedRAMP evidence and gaps">
+<meta property="og:description" content="Explore four fictional findings, read the cited passages and compare them with the reviewer’s notes. Ask about a private SparkAE evaluation for your FedRAMP review.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SparkAE — Review FedRAMP evidence and gaps">
+<meta name="twitter:description" content="Explore four fictional findings, read the cited passages and compare them with the reviewer’s notes. Ask about a private SparkAE evaluation for your FedRAMP review.">
+<link rel="stylesheet" href="ae-editorial.css" integrity="sha384-LpArB623wEGstWRRsUAdaIEdseKGnJc7mC4VMyxXzHHkZIOn3+YEwJUfpv007dcZ" crossorigin="anonymous">
+<style>
+
+/* ── Homepage layout (dense edition) ── */
+.hx-hero{position:relative;z-index:2;padding:118px 40px 48px;border-bottom:1px solid var(--rule)}
+.hx-hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hx-hero h1{font-family:var(--font-display);font-weight:500;font-size:clamp(38px,4.6vw,60px);line-height:1.02;letter-spacing:-0.025em;margin:0 0 18px;font-variation-settings:"opsz" 144}
+.hx-hero h1 em{font-style:italic;color:var(--vermillion);font-weight:400}
+.hx-hero .lede{font-size:17px;line-height:1.5;color:var(--ink-soft);max-width:520px;margin-bottom:26px}
+.hx-hero .lede strong{color:var(--ink);font-weight:500}
+.hx-hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hx-hero .chips{margin-top:26px}
+.hx-hero .terminal{margin:0;max-width:none;box-shadow:0 30px 60px -30px rgba(15,20,25,.45)}
+.hx-hero .term-body{font-size:12px;line-height:1.75}
+.hx-cap{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:10px;display:flex;justify-content:space-between}
+.hx-cap span:last-child{color:var(--vermillion)}
+.hx-stats{padding:0 40px}
+.hx-stats .stats{border-top:none}
+.hx-stats .stat{padding:22px 16px}
+.hx-stats .stat .num{font-size:clamp(28px,3.4vw,38px)}
+.hx-sec{padding:64px 40px}
+.hx-sec.warm{background:var(--paper-warm);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.hx-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.hx-head .section-title{margin:0;font-size:clamp(26px,3vw,38px)}
+.hx-head .section-sub{margin:0;max-width:520px;font-size:15px;line-height:1.5}
+.hx-three{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.hx-three > div{background:var(--paper);padding:26px 26px 28px}
+.hx-three .eyebrow{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--vermillion);margin-bottom:10px;display:block}
+.hx-three h3{font-family:var(--font-display);font-size:22px;font-weight:500;line-height:1.15;margin-bottom:10px;letter-spacing:-.01em}
+.hx-three p{font-size:14.5px;color:var(--ink-soft);line-height:1.55}
+.hx-three code{font-family:var(--font-mono);font-size:12.5px;color:var(--ink)}
+.hx-boundary{margin-top:18px;padding:14px 18px;border-left:3px solid var(--vermillion);background:var(--paper-warm);font-size:14px;line-height:1.55;color:var(--ink-soft)}
+.hx-boundary strong{color:var(--ink)}
+
+.hx-live{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;
+  padding:22px 26px;margin-bottom:24px;background:var(--paper);
+  border:1px solid var(--rule);border-left:3px solid var(--vermillion);
+  color:var(--ink);text-decoration:none;transition:background .2s}
+.hx-live:hover{background:var(--paper-warm)}
+.hx-live .n{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--vermillion)}
+.hx-live .t{font-family:var(--font-display);font-size:23px;font-weight:500;line-height:1.15;display:inline-block;margin-bottom:6px}
+.hx-live .s{font-size:14px;color:var(--ink-soft);line-height:1.5;display:block;max-width:680px}
+.hx-live .badge{display:inline-block;margin-left:10px;font-family:var(--font-mono);font-size:9.5px;
+  letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--vermillion);color:var(--vermillion);
+  vertical-align:middle}
+.hx-live .go{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--vermillion);white-space:nowrap}
+@media (max-width:760px){.hx-live{grid-template-columns:1fr;gap:10px;padding:18px}}
+.hx-do{display:grid;grid-template-columns:2fr 2fr 3fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.hx-do .grp{background:var(--paper);padding:0}
+.hx-do .grp-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 16px;background:var(--paper-warm);border-bottom:1px solid var(--rule)}
+.hx-do .grp-h b{font-family:var(--font-display);font-size:16px;font-weight:500;color:var(--vermillion)}
+.hx-do .grp-h span{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+.hx-do .items{display:grid}
+.hx-do .grp:nth-child(3) .items{grid-template-columns:repeat(3,1fr)}
+.hx-do .grp:first-child .items,.hx-do .grp:nth-child(2) .items{grid-template-columns:repeat(2,1fr)}
+.hx-do a.it{display:block;padding:16px 16px 18px;border-left:1px solid var(--rule-soft);color:var(--ink);text-decoration:none;transition:background .2s}
+.hx-do a.it:first-child{border-left:none}
+.hx-do a.it:hover{background:var(--paper-warm)}
+.hx-do .n{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;color:var(--vermillion);display:block;margin-bottom:6px}
+.hx-do .t{font-family:var(--font-display);font-size:17px;font-weight:500;line-height:1.15;display:block;margin-bottom:6px}
+.hx-do .s{font-size:12.5px;color:var(--ink-soft);line-height:1.45;display:block}
+.hx-do .badge{display:inline-block;margin-top:8px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--rule)}
+.hx-do .badge.live{color:var(--vermillion);border-color:var(--vermillion)}
+.hx-do .badge.walk{color:var(--ink-soft)}
+@media (max-width:1100px){.hx-do{grid-template-columns:1fr 1fr}.hx-do .items,.hx-do .grp:first-child .items,.hx-do .grp:nth-child(2) .items,.hx-do .grp:nth-child(3) .items{grid-template-columns:1fr}.hx-do a.it{border-left:none;border-top:1px solid var(--rule-soft)}}
+@media (max-width:640px){.hx-do{grid-template-columns:1fr}}
+.hx-rail{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);counter-reset:step}
+.hx-rail > div{background:var(--paper);padding:22px 20px 24px;position:relative}
+.hx-rail > div::before{counter-increment:step;content:"0" counter(step);font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--vermillion);display:block;margin-bottom:12px}
+.hx-rail h4{font-family:var(--font-display);font-size:19px;font-weight:500;margin-bottom:8px}
+.hx-rail p{font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+.hx-rail p code{font-family:var(--font-mono);font-size:12px;color:var(--ink)}
+.hx-finding{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+.hx-finding .terminal{margin:0;max-width:none}
+.hx-why{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.hx-why > div{background:var(--paper);padding:22px 22px 24px}
+.hx-why .h{font-family:var(--font-display);font-size:19px;font-weight:500;margin-bottom:8px;line-height:1.15}
+.hx-why .b{font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+.hx-why code{font-family:var(--font-mono);font-size:12px;color:var(--ink)}
+.hx-modes .mode-card{padding:22px 22px 20px}
+.hx-modes .mode-card h3{font-size:19px}
+.hx-modes .mode-card p{font-size:13.5px;margin-bottom:10px}
+.hx-spec{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;border-top:1px solid var(--rule)}
+.hx-spec div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule-soft);font-size:13.5px;line-height:1.5}
+.hx-spec dt{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);padding-top:3px}
+.hx-spec dd{color:var(--ink)}
+.hx-cta{background:var(--ink);color:var(--paper);padding:72px 40px}
+.hx-cta .container{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.hx-cta h2{font-family:var(--font-display);font-size:clamp(30px,4vw,50px);font-weight:500;line-height:1.05;letter-spacing:-.02em;margin-bottom:14px}
+.hx-cta h2 em{font-style:italic;color:var(--vermillion-soft);font-weight:400}
+.hx-cta p{color:#B8C0CC;font-size:15px;line-height:1.55;max-width:520px}
+.hx-cta .btn-ghost{color:var(--paper);border-color:var(--paper)}
+.hx-cta .btn-ghost:hover{background:var(--paper);color:var(--ink)}
+.hx-cta .side{border-left:1px solid #2C3540;padding-left:36px;font-size:13.5px;color:#B8C0CC;line-height:1.6}
+.hx-cta .side strong{color:var(--paper);font-weight:500;display:block;font-family:var(--font-display);font-size:19px;margin-bottom:6px}
+.hx-cta .side a{color:var(--paper);border-bottom:1px solid #5A6270}
+.hx-cta .side a:hover{color:var(--vermillion-soft)}
+.hx-links{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hx-links a{color:#B8C0CC}.hx-links a:hover{color:var(--paper)}
+.hx-cta p.hx-fine{max-width:1200px;margin:32px auto 0;padding-top:20px;border-top:1px solid #2C3540;font-size:12px;line-height:1.55;color:#7A8290}
+@media (max-width:1000px){
+  .hx-hero .container,.hx-finding,.hx-cta .container{grid-template-columns:1fr}
+  .hx-rail,.hx-why{grid-template-columns:repeat(2,1fr)}
+  .hx-three{grid-template-columns:1fr}
+  .hx-spec{grid-template-columns:1fr}
+  .hx-cta .side{border-left:none;padding-left:0}
+}
+@media (max-width:640px){
+  .hx-hero,.hx-sec,.hx-cta{padding-left:20px;padding-right:20px}
+  .hx-stats{padding:0 20px}
+  .hx-rail,.hx-why{grid-template-columns:1fr}
+  .hx-stats .stats{grid-template-columns:repeat(2,1fr)}
+  .hx-spec div{grid-template-columns:1fr;gap:4px}
+}
+.hx-hero .fine{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-top:16px}
+.hx-card{border:1px solid var(--rule);background:var(--paper);box-shadow:0 30px 60px -30px rgba(15,20,25,.35)}
+.hx-card .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--paper-warm)}
+.hx-card .hd .id{font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--ink)}
+.hx-card .hd .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;background:rgba(178,58,28,.12);color:var(--vermillion)}
+.hx-card .meta{display:flex;gap:22px;flex-wrap:wrap;padding:14px 18px 6px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+.hx-card .meta strong{color:var(--ink);display:block}
+.hx-card .row{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 18px;border-top:1px solid var(--rule-soft,var(--rule));font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+.hx-card .row .k{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--vermillion);padding-top:3px}
+.hx-card .row em{font-style:normal;background:rgba(178,58,28,.10);color:var(--ink);padding:0 3px}
+.hx-card .row strong{color:var(--ink);font-weight:500}
+.hx-card details{border-top:1px solid var(--rule)}
+.hx-card summary{cursor:pointer;padding:10px 18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);list-style:none}
+.hx-card summary::-webkit-details-marker{display:none}
+.hx-card summary:hover{color:var(--ink)}
+.hx-card .terminal{margin:0;border:none;border-top:1px solid var(--rule)}
+.hx-doors{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.hx-doors a{display:block;background:var(--paper);padding:30px 30px 32px;text-decoration:none;color:inherit}
+.hx-doors a:hover{background:var(--paper-warm)}
+.hx-doors .eyebrow{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--vermillion);display:block;margin-bottom:10px}
+.hx-doors h3{font-family:var(--font-display);font-size:26px;font-weight:500;line-height:1.15;margin-bottom:10px;color:var(--ink)}
+.hx-doors h3 em{font-style:italic;color:var(--vermillion);font-weight:400}
+.hx-doors p{font-size:15px;color:var(--ink-soft);line-height:1.55;margin:0 0 14px}
+.hx-doors .go{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.hx-crit{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.hx-crit > div{background:var(--paper);padding:22px 22px 24px}
+.hx-crit .h{font-family:var(--font-display);font-size:19px;font-weight:500;margin-bottom:8px;color:var(--ink)}
+.hx-crit .b{font-size:14px;line-height:1.55;color:var(--ink-soft)}
+.hx-crit .b strong{color:var(--ink);font-weight:500}
+.hx-trust{margin-top:22px;font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;line-height:1.7;color:var(--ink-soft);padding:14px 18px;border:1px dashed var(--rule)}
+.hx-trust strong{color:var(--ink);font-weight:600}
+.hx-more{border:1px solid var(--rule);background:var(--paper)}
+.hx-more > summary{cursor:pointer;padding:18px 24px;font-family:var(--font-display);font-size:20px;font-weight:500;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.hx-more > summary::-webkit-details-marker{display:none}
+.hx-more > summary span{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.hx-more[open] > summary{border-bottom:1px solid var(--rule)}
+.hx-more .inner{padding:28px 24px 32px}
+.hx-more .inner .hx-head{margin-bottom:22px}
+.hx-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:22px}
+.hx-form label{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#B8C0CC;margin-bottom:6px}
+.hx-form input,.hx-form select,.hx-form textarea{width:100%;box-sizing:border-box;background:#0F1419;border:1px solid #3A4250;color:var(--paper);padding:11px 12px;font-family:var(--font-body,inherit);font-size:14px}
+.hx-form input:focus,.hx-form select:focus,.hx-form textarea:focus{outline:none;border-color:var(--vermillion)}
+.hx-form .full{grid-column:1 / -1}
+.hx-form .actions{grid-column:1 / -1;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.hx-form .actions .alt{font-size:13px;color:#B8C0CC}
+.hx-form .actions .alt a{color:var(--paper);border-bottom:1px solid #5A6270}
+@media (max-width:1000px){.hx-doors{grid-template-columns:1fr}.hx-crit{grid-template-columns:1fr}}
+@media (max-width:640px){.hx-card .row{grid-template-columns:1fr;gap:3px}.hx-form{grid-template-columns:1fr}}
+@media (max-width:640px){.hx-hero .container>div,.hx-cta .container>div,.hx-form>div{min-width:0}.hx-form{grid-template-columns:minmax(0,1fr)}.hx-hero .btn,.hx-cta .btn{padding-inline:15px}}
+</style>
+</head>
+<body>
+
+
+
+<!-- ══ MASTHEAD ══ -->
+<nav aria-label="Main">
+  <a href="index.html" style="text-decoration:none"><div class="logo"><div class="mark">S</div> Spark<span>AE</span></div></a>
+  <div class="links">
+    <a href="index.html" class="active" aria-current="page">Home</a>
+    <a href="assessors.html">For Assessors</a>
+    <a href="demo-standalone.html">Sample Demo</a>
+    <a href="integrations.html">Integrations</a>
+  </div>
+  <a href="index.html#cta" class="nav-cta">Talk to the founder</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hx-hero">
+  <div class="container">
+    <div>
+      <div class="hero-badge fade-up"><span class="dot"></span> FedRAMP evidence review</div>
+      <h1 class="fade-up fade-up-1">See what the evidence supports. <em>Find what’s missing.</em></h1>
+      <p class="lede fade-up fade-up-2">SparkAE helps assessment teams connect a review question to the document that supports it. See how a reviewer spots an incomplete handoff and decides what to ask for next.</p>
+      <div class="ctas fade-up fade-up-3">
+        <a class="btn btn-primary" href="demo-standalone.html">Explore the sample →</a>
+        <a class="btn btn-ghost" href="#cta">Request a fit call</a>
+      </div>
+      <p class="fine fade-up fade-up-3">Four fictional examples · No signup · No document uploads</p>
+      <div class="chips fade-up fade-up-4">
+        <span class="chip accent">NIST SP 800-53 Rev. 5</span>
+        <span class="chip">EXAMINE preparation</span>
+        <span class="chip">Reviewer notes</span>
+      </div>
+    </div>
+    <div class="fade-up fade-up-2">
+      <div class="hx-card" id="sample-run-finding">
+        <div class="hd">
+          <div class="id">AU-6(b) · Audit reporting</div>
+          <span class="tag">Other than satisfied</span>
+        </div>
+        <div class="meta">
+          <div><strong>Organization</strong>Lantern Cloud</div>
+          <div><strong>Source</strong>Audit handoff ticket</div>
+          <div><strong>Date</strong>14 May 2026</div>
+        </div>
+        <div class="row"><span class="k">Question</span><span><strong>Did the audit findings reach the incident lead?</strong></span></div>
+        <div class="row"><span class="k">Evidence</span><span>“The analyst closed the ticket <em>without sending the findings to the incident lead.</em>”</span></div>
+        <div class="row"><span class="k">Source</span><span>Ticket 08 · Line 02</span></div>
+        <div class="row"><span class="k">Observation</span><span>The ticket records the event but does not show a handoff to the incident lead.</span></div>
+        <details>
+          <summary>What would document the handoff? ▾</summary>
+          <div class="row"><span class="k">Follow-up</span><span>Request the sent notification or an acknowledgment from the incident lead, tied to this ticket.</span></div>
+        </details>
+      </div>
+      <div class="hx-cap"><span>Fictional case study</span><span>Example 2 of 4</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ TWO DOORS ══ -->
+<section class="hx-sec" id="doors">
+  <div class="container">
+    <div class="hx-head">
+      <div class="section-title">One finding. <em>Two perspectives.</em></div>
+      <div class="section-sub">Providers collect supporting records. Independent assessors decide what the records establish.</div>
+    </div>
+    <div class="hx-doors">
+      <a href="assessors.html">
+        <span class="eyebrow">For independent assessors</span>
+        <h3>Check the <em>scope of the claim.</em></h3>
+        <p>A signed access list shows who has approval to enter a room. What would you examine to confirm that the badge system enforces that list?</p>
+        <span class="go">For assessors →</span>
+      </a>
+      <a href="demo-standalone.html">
+        <span class="eyebrow">For cloud service providers</span>
+        <h3>Prepare for <em>the next question.</em></h3>
+        <p>A shift log covers one production tenant. Open the account monitoring example to see what a reviewer might ask about the others.</p>
+        <span class="go">Explore the demo →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="hx-sec warm" id="how-it-works">
+  <div class="container">
+    <div class="hx-head">
+      <div class="section-title">Follow a finding <em>back to its source.</em></div>
+      <div class="section-sub">The interactive demo shows prepared examples. It cannot accept documents or assess your system.</div>
+    </div>
+    <div class="hx-rail">
+      <div><h4>Choose a finding</h4><p>Select one of four questions from the fictional Lantern Cloud review.</p></div>
+      <div><h4>Read the source</h4><p>Check the title, date and location of the supporting record.</p></div>
+      <div><h4>Inspect the passage</h4><p>Switch the highlight on and off to read the citation in context.</p></div>
+      <div><h4>Compare notes</h4><p>Read the reviewer’s observation and expand the follow-up question.</p></div>
+      <div><h4>Keep a sample</h4><p>Download the <a href="demo-standalone.html#report">review notes or findings table</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="hx-sec" id="run-it">
+  <div class="container">
+    <a class="hx-live" href="demo-standalone.html#report">
+      <span class="n">04</span>
+      <span>
+        <span class="t">Lantern Cloud sample report</span><span class="badge">Fictional</span>
+        <span class="s">Compare all four findings and their source references.</span>
+      </span>
+      <span class="go">View report →</span>
+    </a>
+  </div>
+</section>
+
+<section class="hx-sec warm" id="criteria">
+  <div class="container">
+    <div class="hx-head" id="why">
+      <div class="section-title">What would a <em>private evaluation</em> show?</div>
+      <div class="section-sub">Agree on a small set of cases and expected outcomes with your reviewers before the evaluation.</div>
+    </div>
+    <div class="hx-crit">
+      <div><div class="h">Relevant evidence</div><div class="b">Can a second reviewer locate the cited record and confirm that it addresses the question?</div></div>
+      <div><div class="h">Unsupported findings</div><div class="b">Which conclusions would your assessors change after reading the source?</div></div>
+      <div><div class="h">Time to review</div><div class="b">How long does the team spend checking a finding, including any follow-up?</div></div>
+      <div><div class="h">Fit with your tools</div><div class="b">Do the details your team needs survive a handoff to its existing system of record?</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="hx-cta" id="cta">
+  <span id="pricing"></span>
+  <div class="container">
+    <div>
+      <h2>Talk to the founder <em>about your review.</em></h2>
+      <p>Tell us what your team needs to evaluate. Please leave customer details, assessment evidence and sensitive information out of your message.</p>
+      <form class="hx-form" name="fit-call" method="POST" data-netlify="true" netlify-honeypot="website">
+        <input type="hidden" name="form-name" value="fit-call">
+        <p hidden><label for="pr-website">Leave this field empty</label><input id="pr-website" name="website" tabindex="-1" autocomplete="off"></p>
+        <div><label for="pr-name">Name</label><input id="pr-name" name="name" type="text" required autocomplete="name"></div>
+        <div><label for="pr-org">Organization</label><input id="pr-org" name="organization" type="text" required autocomplete="organization"></div>
+        <div><label for="pr-email">Work email</label><input id="pr-email" name="email" type="email" required autocomplete="email"></div>
+        <div><label for="pr-role">You are</label>
+          <select id="pr-role" name="role" required>
+            <option value="">Choose one</option>
+            <option value="assessor">An independent assessment service (3PAO)</option>
+            <option value="provider">A cloud service provider</option>
+            <option value="agency">An agency or authorizing official</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="full"><label for="pr-note">What are you assessing? (optional)</label><textarea id="pr-note" name="message" rows="3" placeholder="Baseline, package size, timeline, the GRC tool you run"></textarea></div>
+        <div class="actions">
+          <button type="submit" class="btn btn-vermillion">Request a fit call →</button>
+          <span class="alt">Prefer email? <a href="mailto:info@sparkae.ai?subject=Fit%20call%20request">info@sparkae.ai</a></span>
+        </div>
+      </form>
+    </div>
+    <div class="side">
+      <strong>Prefer to explore first?</strong>
+      Read the excerpts and notes from the Lantern Cloud case study. The public demo is separate from the commercial product.<br><br>
+      <a href="demo-standalone.html">Explore the sample →</a>
+      <div class="hx-links" style="margin-top:22px">
+        <a href="assessors.html">For Assessors →</a>
+        <a href="integrations.html">Integrations →</a>
+      </div>
+    </div>
+  </div>
+  <p class="hx-fine">SparkAE assists with assessment preparation. The independent assessment service controls the scope, testing, conclusions and final deliverables. SparkAE does not issue the official Security Assessment Report or grant an Authorization to Operate. See the <a href="terms.html">terms of use</a> for licensing details.</p>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container" style="text-align:center">
+    <div class="colophon-brand">Spark<span>AE</span></div>
+    <div style="margin-bottom:8px">
+      <a href="index.html">Home</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="assessors.html">For Assessors</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="demo-standalone.html">Sample Demo</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="integrations.html">Integrations</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="privacy.html">Privacy</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="terms.html">Terms</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="demo-standalone.html#report">Sample report</a>
+    </div>
+    <div class="foot-rule"></div>
+    <div>NIST SP 800-53 Rev. 5 · Four fictional examples</div>
+    <div style="margin-top:10px;font-size:11px;line-height:1.6;color:#7A8290;max-width:780px;margin-left:auto;margin-right:auto">
+      The demo uses sample records only. Contact us separately about private evaluations and data handling.
+    </div>
+    <div style="margin-top:12px;color:#7A8290">© 2026 ONE Solution Cyber (ONeill Enterprises LLC). SparkAE is a product of ONE Solution Cyber.</div>
+  </div>
+</footer>
+</body>
+</html>

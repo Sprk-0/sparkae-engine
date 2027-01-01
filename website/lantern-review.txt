@@ -1,0 +1,38 @@
+Lantern Cloud | Fictional review | Sample only
+These examples are authored for demonstration. They do not establish compliance or authorization.
+
+AC-2(g)  /  Account monitoring
+Satisfied
+Does the team monitor account use?
+Identity operations log  |  Entry 14  |  12 May 2026
+"The identity team checked user and service account activity and investigated two unusual sign-ins."
+The shift log names the team that reviewed account activity and records what happened to the two exceptions.
+Does the record cover every tenant?
+This entry covers production only. Ask for the other tenant logs before extending the finding.
+
+AU-6(b)  /  Audit reporting
+Other than satisfied
+Did the audit findings reach the incident lead?
+Audit handoff ticket  |  Ticket 08  |  14 May 2026
+"The analyst closed the ticket without sending the findings to the incident lead."
+The team documented the event. The handoff ticket explicitly records that the designated recipient never received the findings.
+What would document the handoff?
+Request the sent notification or an acknowledgment from the incident lead, tied to this ticket. An open follow-up task leaves the original gap unresolved.
+
+PE-2(a)  /  Facility access list
+Satisfied
+Is there an approved list for the server room?
+Facility access register  |  Room B  |  15 May 2026
+"The site manager approved the named access list for all six authorized staff on 15 May."
+The register identifies the room, the roster and the person who approved it. The extract omits individual staff names.
+Does approval prove badge enforcement?
+The roster shows authorization. To examine badge enforcement, compare the roster with current badge permissions in a separate review.
+
+CP-9(a)  /  User data backups
+Not reviewed
+Were user data backups reviewed?
+Review scope memo  |  Section 3  |  18 May 2026
+"The review team deferred examination of user data backups to a separate recovery exercise."
+The memo records a scope decision. This example contains no conclusion about whether backups ran successfully.
+What should the next review cover?
+Confirm the systems and schedule in scope. Ask the recovery lead for dated backup job records covering the agreed period.
