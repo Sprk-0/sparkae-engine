@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-RiI7K3NvHXXJ91T8TC3or1JK9ufhf0zIbhLGI+YGkCU='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; manifest-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<title>SparkAE · Evidence review demo</title>
+<meta name="description" content="Explore four fictional findings, each with its own source excerpt and reviewer note.">
+<style>*{box-sizing:border-box}
+:root{--bg:#f8f7f1;--white:#fffefa;--ink:#172c2a;--body:#455753;--muted:#586965;--line:#dcded5;--red:#b03e22;--pale:#fbefe5;--serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:"Inter","Helvetica Neue",Arial,sans-serif}
+html{scroll-padding-top:22px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}a{color:inherit;text-underline-offset:4px}
+a:hover,.step:hover{color:var(--red)}a:focus-visible,summary:focus-visible,input:focus-visible,.item:has(input:focus-visible),input:focus-visible+.tab{outline:3px solid #246796;outline-offset:3px;border-radius:4px}
+svg{width:18px;height:18px;flex:none;vertical-align:middle}
+label,a,summary{touch-action:manipulation}
+.wrap{width:min(1160px,90%);margin:auto}
+.vh,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:-1px;white-space:nowrap}
+.skip:focus{position:absolute;z-index:3;left:15px;top:10px;background:white;padding:10px}
+header{background:var(--white);border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.button,.flag,.topic,.badge,.tab,.sourcetop,.sourcetop span,.viewerfoot,.step,.note-top,.hilite,.sidehead,.sidehead h2,.footnote,.footnote a,.downloads,.downloads a,.back,footer .wrap,footer a,.reporthead,summary{display:flex;align-items:center}
+.bar{height:72px}
+.brand{font:700 30px/1 var(--serif);letter-spacing:-1.45px;text-decoration:none}
+.brand:hover{color:inherit}
+.logo{width:29px;height:29px;color:var(--red);margin-right:10px}
+.brand span{color:var(--red);font-weight:500}
+.divider{height:22px;width:1px;background:#d6d7cc;margin:0 20px}
+.titlebar,.about{font-size:14px;color:var(--body);font-weight:500}
+nav{gap:28px;margin-left:auto}
+nav a,.footnote a,.step,.downloads a,.back,footer a{text-decoration:none;font-size:14px;font-weight:600;gap:8px}
+.button{background:var(--ink);color:white;border-radius:8px;padding:11px 18px}
+.button:hover{background:#284d48;color:white}
+.button svg{width:17px;height:17px}
+.hero{display:flex;align-items:center;justify-content:space-between;padding:34px 0 32px;gap:18px}
+.drawing{width:clamp(225px,24vw,307px);height:auto;margin-right:2%}
+.eyebrow,.ref,.item .ref,.reportlist small,.sourcetop>span+span,.viewerfoot>span,.citation,.downloads small{font:500 12px/1.5 var(--mono);letter-spacing:.01em;color:var(--muted)}
+.eyebrow{text-transform:uppercase;font-weight:600;font-size:11.5px;letter-spacing:.11em}
+.flag{color:var(--red);gap:11px}
+.flag:before{content:"";width:23px;height:2px;background:currentColor}
+h1{font:400 clamp(48px,5.5vw,77px)/1.08 var(--serif);letter-spacing:-.052em;margin:10px 0 12px}
+h1 em{font-weight:400;color:var(--red)}
+.hero p{color:var(--body);font-size:clamp(15px,1.24vw,18px);letter-spacing:-.01em;line-height:1.5}
+.workspace{display:grid;grid-template-columns:30% 1fr;background:var(--white);border:1px solid #d6d9cd;box-shadow:0 8px 21px #25322707,0 1px 3px #25322708;border-radius:15px}
+.side{background:#f0f1ea;border-radius:14px 0 0 14px;border-right:1px solid #d6d9cd;padding:0 12px 15px}
+.sidehead{padding:22px 11px 18px;justify-content:space-between;gap:6px}
+.sidehead h2{font-size:17px;letter-spacing:-.025em;gap:9px}
+.sidehead h2 span{border:1px solid #cfd5c8;font:600 12px var(--mono);padding:2px 6px;border-radius:5px;color:var(--body)}
+.sidehead>span{font-size:12px;color:var(--muted)}
+.choices{display:grid;gap:4px}
+.item{display:flex;align-items:center;justify-content:space-between;cursor:pointer;position:relative;padding:14px 13px 15px 16px;min-height:107px;border-radius:9px;border:1px solid transparent;gap:3px}
+.item:has(:checked){border-color:#df9c7c;background:#fff9f3;box-shadow:inset 3px 0 0 var(--red),0 2px 4px #33120706}
+.item:not(:has(:checked)):hover{background:#e4e8de}
+.item:has(:checked) .ref,.item:has(:checked)>svg{color:var(--red)}
+.item>svg{color:#818c85;width:16px;height:16px}
+.itemmain{display:flex;align-items:flex-start;gap:3px;flex-direction:column}
+.itemmain strong{font-size:16px;letter-spacing:-.018em;font-weight:600}
+.item .ref,.ref{font-weight:600;letter-spacing:.025em}
+.badge{font-size:13px;font-weight:600;line-height:1.4;white-space:nowrap;gap:6px;width:max-content;max-width:100%;background:var(--b);color:var(--c);border-radius:6px;padding:6px 10px}
+.badge svg{width:16px;height:16px}
+.ok{--c:#23654c;--b:#e5f2e8}.gap{--c:#a13d22;--b:#fbeae3}.pending{--c:#55606d;--b:#edf0f4}
+.item .badge{margin-top:3px;padding:0;font:500 12.5px/1.45 var(--sans);background:none;gap:5px}
+.item .badge svg{width:14px;height:14px}
+.workdetail{min-width:0;display:grid}
+.viewer{display:none;padding:28px clamp(24px,3vw,41px) 16px;min-width:0}
+.workspace:has(#case-1:checked) #view-1,.workspace:has(#case-2:checked) #view-2,.workspace:has(#case-3:checked) #view-3,.workspace:has(#case-4:checked) #view-4{display:flex;flex-direction:column}
+.topic,.viewerfoot,.sourcetop,.footnote,.reporthead,summary{justify-content:space-between;gap:12px}
+.topic .eyebrow{color:var(--body);letter-spacing:.07em}
+.topic .eyebrow b{text-transform:none}.topic .eyebrow span{margin:0 4px;color:#8a958c}
+.viewer h2{font:400 clamp(26px,2.35vw,35px)/1.17 var(--serif);letter-spacing:-.035em;margin:10px 0 17px}
+.inspector{display:flex;flex-wrap:wrap;align-content:flex-start;flex:1;position:relative}
+.tab{font-size:14px;gap:8px;padding:9px 0 13px;color:var(--muted);font-weight:600;cursor:pointer;margin-right:26px;border-bottom:2px solid transparent;position:relative;z-index:1}
+.tab:hover,.inspector input:checked+.tab{color:var(--red);border-color:currentColor}
+.tab svg{width:17px;height:17px}
+.note,.source{display:none;flex-basis:100%;min-width:0;margin-top:-1px;border-top:1px solid var(--line);padding-top:20px}
+.tab-e:checked~.source,.tab-n:checked~.note{display:block}
+.sourcetop{background:#f4f5ef;padding:11px 18px;border:1px solid var(--line);border-radius:8px 8px 0 0}
+.sourcetop span{font-size:13px;gap:9px}
+.sourcetop svg{width:16px;color:var(--muted)}
+.sheet{border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;background:#fff;padding:14px 20px 15px 16px;display:grid;gap:7px}
+.row{display:grid;grid-template-columns:32px 1fr;font:400 16.5px/1.55 var(--serif);color:#263631;align-items:baseline}
+.row span{color:#76817c;font:11px var(--mono);user-select:none}
+.row mark{color:inherit;background:transparent}
+.source:has(:checked) mark{background:#ffe5ae;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:2px 0 #ffe5ae,-2px 0 #ffe5ae}
+.hilite{gap:8px;font-size:13px;color:var(--body);margin:8px 0 10px;min-height:34px;cursor:pointer;width:fit-content}
+.hilite input{margin:0;accent-color:var(--red);width:15px;height:15px;cursor:pointer}
+.note{padding-bottom:14px}
+.note-top{gap:8px;font-size:14px;color:var(--red)}
+.note>p:first-of-type{font:400 20px/1.45 var(--serif);margin:11px 0}
+.note .citation{margin-bottom:19px}
+.note details{background:#f4f5ef;border:1px solid var(--line);border-radius:8px;padding:0 18px}
+summary{cursor:pointer;font-weight:600;list-style:none;padding:16px 0;font-size:15px}
+summary::-webkit-details-marker{display:none}
+details[open] summary svg{transform:rotate(45deg)}
+details p{color:var(--body);font-size:15px;line-height:1.65;padding-bottom:16px}
+.viewerfoot{border-top:1px solid var(--line);padding-top:9px;min-height:49px}
+.step{color:var(--red);cursor:pointer;padding:8px 0;gap:9px}
+.step:hover{text-decoration:underline;text-underline-offset:4px}
+.footnote{margin:17px 0 0;color:var(--muted);font-size:13px}
+.footnote a{color:var(--body);font-size:13px;gap:3px}
+.footnote svg{width:14px}
+.report,.aboutdemo{border-top:1px solid #c9d1c7;padding:44px 0 50px}
+.report{margin-top:65px}
+.reporthead{margin:9px 0}
+.report h2,.aboutdemo h2{font:400 39px/1.2 var(--serif);letter-spacing:-.035em}
+.downloads{gap:10px}
+.downloads a{padding:10px 14px;border:1px solid #c7cec5;background:var(--white);border-radius:7px}
+.downloads small{font-size:11px}
+.report p{color:var(--body);font-size:15px}
+.report .hint{font-size:13px}
+.reportlist{margin:22px 0 15px}
+.reportlist article{display:grid;grid-template-columns:25% 23% 1fr;align-items:center;gap:12px;padding:17px 0;border-top:1px solid var(--line)}
+.reportlist article:last-child{border-bottom:1px solid var(--line)}
+.reportlist h3{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.reportlist small{font-size:11.5px}
+.report .fine{font-size:13px;color:var(--muted)}
+.back{margin-top:24px;color:var(--red);width:max-content}
+.aboutdemo{display:grid;grid-template-columns:37% 1fr;gap:30px}
+.aboutdemo h2{margin-top:12px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{padding:19px 0;font-size:16px}
+footer{background:var(--ink);color:white}
+footer .wrap{height:82px;gap:20px;font-size:13px}
+footer b{font:700 22px var(--serif)}
+footer a{margin-left:auto}footer a:hover{color:#ffca9c}
+@media(max-width:1050px){
+.wrap{width:93%}.side{padding-inline:9px}.sidehead{padding-inline:8px}.item{padding-inline:12px 5px}.itemmain strong{font-size:15px}.row{font-size:16px}.drawing{margin:0}.sidehead>span{font-size:11px}.topic .eyebrow{font-size:10.5px}.hero p{max-width:550px}
+}
+@media(max-width:840px){
+.sidehead>span,.item>svg{display:none}.hero{padding-block:28px}.viewer{padding:22px 20px 12px}.topic{gap:7px}.topic .eyebrow{font-size:10px}.badge{font-size:12px;padding:5px 7px}.row{grid-template-columns:26px 1fr}.sheet{padding-inline:12px}.sourcetop{padding-inline:12px;flex-wrap:wrap;gap:4px}.sourcetop>span+span{font-size:11px}.reportlist article{grid-template-columns:25% 26% 1fr}
+}
+@media(max-width:735px){
+.wrap{width:91%}.divider,.titlebar,.about,.drawing,.footnote a{display:none}.bar{height:61px}.brand{font-size:26px}.logo{width:24px;height:24px;margin-right:7px}.button{font-size:13px;padding:9px 12px;gap:6px}
+.hero{padding-block:25px 23px}h1{font-size:clamp(34px,9.7vw,52px);margin:9px 0}.hero p{font-size:14px;line-height:1.5}.flag{font-size:10px;letter-spacing:.065em;gap:7px}.flag:before{width:14px}
+.workspace{grid-template-columns:1fr;border-radius:12px}.side{border-right:0;border-bottom:1px solid var(--line);border-radius:11px 11px 0 0;padding:0 10px 11px}
+.sidehead{padding:12px 4px 9px}.sidehead h2{font-size:15px}.sidehead>span{display:block;font-size:12px}.choices{grid-template-columns:1fr 1fr;gap:6px}.item{padding:9px 5px 9px 10px;min-height:0;background:var(--white);border-color:var(--line);border-radius:7px}
+.item .ref{font-size:10px}.itemmain strong{font-size:13px;line-height:1.25}.item .badge{font-size:11px;gap:4px;white-space:normal;margin:0}.item .badge svg{width:12px;height:12px}.viewer{padding:18px 15px 10px}
+.viewer h2{font-size:25px;line-height:1.12;margin:5px 0 10px}.topic .eyebrow{letter-spacing:.04em}.topic .badge{display:none}.tab{font-size:13px;margin-right:19px;gap:6px;padding-bottom:10px}.tab:last-of-type{margin-right:0}
+.source,.note{padding-top:14px}.sourcetop{align-items:flex-start;flex-direction:column;padding:10px 11px;gap:2px}.sourcetop>span+span{margin-left:25px}
+.sheet{padding:12px}.row{font-size:16px;line-height:1.48;grid-template-columns:23px 1fr}.note>p:first-of-type{font-size:18px}.note details{padding-inline:11px}
+.footnote{margin-top:12px;font-size:12px}.report{margin-top:36px}.report,.aboutdemo{padding:29px 0 35px}.reporthead{flex-direction:column;align-items:flex-start;gap:12px}.report h2,.aboutdemo h2{font-size:32px}.report p,details p{font-size:14px}
+.downloads{gap:6px;flex-wrap:wrap}.downloads a{font-size:13px;padding:10px 9px;gap:5px}.downloads a svg{width:15px}
+.reportlist article{grid-template-columns:1fr auto;gap:8px}.reportlist article div:last-child{grid-column:1/-1}.reportlist h3{line-height:1.2;font-size:14px}.reportlist .badge{font-size:11px;gap:4px}.reportlist small{font-size:11px}.aboutdemo{display:block}.faq{margin-top:14px}.faq summary{font-size:15px}footer .wrap{height:68px}footer span{display:none}
+}
+@media(max-width:370px){
+.wrap{width:94%}.tab{font-size:12px;gap:4px;margin-right:12px}.tab svg{width:14px}.itemmain strong{font-size:12px}.item .badge{font-size:10.5px}.item{padding-left:7px}.reportlist article{grid-template-columns:1fr}.flag{font-size:9px}
+}
+@media print{
+body{background:white;color:#111;font-size:11pt}.wrap{width:100%}.hero,.aboutdemo,.workspace,.footnote,footer,.bar nav,.divider,.titlebar,.hint,.downloads,.back,.skip{display:none}.report{margin:0;border:none;padding:14pt 0}.reportlist article{break-inside:avoid;display:block}.reportlist article .badge{padding:0;margin:5px 0;background:none}.reportlist small,.reportlist p,.report .fine{font-size:10pt}.reportlist{margin-block:8pt}.reportlist article{padding-block:9pt}.bar{height:32pt}
+}</style></head>
+<body id="top">
+<a class="skip" href="#review">Skip to findings</a>
+<header><div class="wrap bar"><a class="brand" href="#top" aria-label="SparkAE home"><svg viewBox="0 0 32 32" class="logo" aria-hidden="true" fill="currentColor"><path d="M12 0h8l-2 12L29 5l3 8-12 3 12 3-3 8-11-7 2 12h-8l2-12-11 7-3-8 12-3L0 13l3-8 11 7z"/></svg>Spark<span>AE</span></a><span class="divider"></span><span class="titlebar">Interactive demo</span>
+<nav aria-label="Demo"><a class="about" href="#about">About this demo</a><a class="button" href="#report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6"/></svg><span>Sample report</span></a></nav></div></header>
+<main class="wrap"><section class="hero" aria-labelledby="title"><div>
+<div class="eyebrow flag">Evidence review &nbsp; / &nbsp; Fictional case study</div>
+<h1 id="title">Follow the <em>evidence.</em></h1>
+<p>Choose a finding, inspect the cited passage and compare it with the reviewer’s notes.</p>
+</div><svg class="drawing" viewBox="0 0 320 176" aria-hidden="true" fill="none" stroke="#233431" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#c5beb0" stroke-width="1">
+<path d="M8 49h119M181 49h131M40 138h250M47 15v146M263 15v146" stroke-dasharray="2 6"/>
+<path d="M42 49h10m-5-5v10M258 138h10m-5-5v10M258 49h10m-5-5v10M42 138h10m-5-5v10"/>
+</g>
+<g transform="rotate(-12 155 92)"><rect x="89" y="35" width="108" height="120" rx="4" fill="#e7e4da"/><rect x="87" y="31" width="108" height="120" rx="4" fill="#fbfaf4"/><path d="M99 48h50m-50 9h80m-80 9h56m-56 9h65m-65 9h83m-83 9h72m-72 9h60m-60 9h75m-75 9h35" stroke="#ada995" stroke-width="1.2"/></g>
+<g transform="rotate(7 167 84)">
+<path d="M107 20q0-3 3-3h88l22 22v99q0 4-4 4H111q-4 0-4-4z" fill="#dfdace"/>
+<path d="M104 17q0-3 3-3h88l22 22v99q0 4-4 4H108q-4 0-4-4z" fill="#fffefa"/>
+<path d="M195 14v19q0 3 3 3h19" fill="#eeeae1"/>
+<path d="M119 34h42" stroke-width="4"/>
+<path d="M119 48h76m-76 7h54m-54 24h77m-77 8h64m-64 8h78m-78 12h36" stroke="#50615c"/>
+<path d="M118 64h80" stroke-width="8" stroke="#ffc885" stroke-linecap="butt"/><path d="M119 64h74"/>
+<path d="M119 121q11-21 13-9q0 3-5 8q9-7 10-5q3 6 9 0m-4 5l17-1" stroke="#bb4127"/>
+<path d="M145 28V13q0-10 7-10t7 10v10q0 6-5 6t-5-5V12" stroke="#b13a20" stroke-width="2.2"/>
+</g>
+<g transform="rotate(-4 212 95)">
+<path d="M229 108l13 13-7 7-13-13" fill="#efede4"/>
+<rect x="230" y="126" width="16" height="43" rx="6" transform="rotate(-45 230 126)" fill="#c34a28" stroke-width="2.1"/>
+<path d="M240 122l23 23" stroke="#fca272" stroke-width="2"/>
+<circle cx="203" cy="87" r="37" fill="#fcf7eb" stroke-width="2.7"/>
+<circle cx="203" cy="87" r="31.5" fill="#fffdfa"/>
+<path d="M181 84h44" stroke="#ffd6a1" stroke-width="10" stroke-linecap="butt"/>
+<path d="M185 72h32m-37 12h46m-43 11h38m-27 10h13" stroke-width="2.4"/>
+<path d="M176 79q4-14 18-18" stroke="#ce5931" stroke-width="2.2"/>
+</g>
+<path d="M247 77l12-4m-14-5 7-8m-4 26 9 1M63 100l-10-5m16-3-3-8" stroke="#c44a24" stroke-width="2.2"/>
+</svg></section>
+<section aria-label="Lantern Cloud sample findings" id="review" class="workspace">
+<div class="side"><div class="sidehead"><h2>Findings <span>4</span></h2><span>Lantern Cloud</span></div>
+<div role="radiogroup" aria-label="Select a sample finding" class="choices"><label class="item" for="case-1"><input type="radio" class="vh choice" name="finding" aria-labelledby="menu-1" id="case-1" checked><span class="itemmain" id="menu-1">
+    <span class="ref">AC-2(g)</span><strong>Account monitoring</strong><span class="badge ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Satisfied</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></label><label class="item" for="case-2"><input type="radio" class="vh choice" name="finding" aria-labelledby="menu-2" id="case-2" ><span class="itemmain" id="menu-2">
+    <span class="ref">AU-6(b)</span><strong>Audit reporting</strong><span class="badge gap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 17H2zM12 9v4m0 3v.2"/></svg>Other than satisfied</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></label><label class="item" for="case-3"><input type="radio" class="vh choice" name="finding" aria-labelledby="menu-3" id="case-3" ><span class="itemmain" id="menu-3">
+    <span class="ref">PE-2(a)</span><strong>Facility access list</strong><span class="badge ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Satisfied</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></label><label class="item" for="case-4"><input type="radio" class="vh choice" name="finding" aria-labelledby="menu-4" id="case-4" ><span class="itemmain" id="menu-4">
+    <span class="ref">CP-9(a)</span><strong>User data backups</strong><span class="badge pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Not reviewed</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></label></div></div>
+<div class="workdetail" aria-live="polite"><article id="view-1" aria-labelledby="heading-1" class="viewer">
+    <div class="topic"><span class="eyebrow"><b>AC-2(g)</b> <span> / </span> Access control</span><span class="badge ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Satisfied</span></div>
+    <h2 id="heading-1">Does the team monitor account use?</h2>
+    <div class="inspector" role="group" aria-label="Finding details">
+    <input type="radio" class="vh tab-e" name="tab1" id="e1" checked><label class="tab" for="e1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Evidence</label>
+    <input type="radio" class="vh tab-n" name="tab1" id="n1"><label class="tab" for="n1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10m-10 4h6"/></svg>Reviewer notes</label>
+    <div class="source">
+    <div class="sourcetop"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6"/></svg><b>Identity operations log</b></span><span>Entry 14 &nbsp; · &nbsp; 12 May 2026</span></div>
+    <div class="sheet"><div class="row"><span aria-hidden="true">01</span><p>The morning shift reviewed sign-ins for the production tenant.</p></div><div class="row"><span aria-hidden="true">02</span><p><mark>The identity team checked user and service account activity and investigated two unusual sign-ins.</mark></p></div><div class="row"><span aria-hidden="true">03</span><p>Both events matched approved maintenance work. The analyst closed the tickets at the end of the shift.</p></div></div>
+    <label class="hilite" for="highlight1"><input id="highlight1" type="checkbox" checked> Highlight cited passage</label>
+    </div>
+    <div class="note">
+    <div class="note-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 20 9 9 20H4v-5zM12 7l5 5"/></svg><b>Reviewer’s observation</b></div>
+    <p>The shift log names the team that reviewed account activity and records what happened to the two exceptions.</p><p class="citation">Identity operations log &nbsp; · &nbsp; Entry 14 &nbsp; · &nbsp; Line 02</p>
+    <details><summary>Does the record cover every tenant?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>This entry covers production only. Ask for the other tenant logs before extending the finding.</p></details>
+    </div></div>
+    <div class="viewerfoot"><span>Example 1 of 4</span><label class="step" for="case-2">Next finding <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></label></div>
+    </article><article id="view-2" aria-labelledby="heading-2" class="viewer">
+    <div class="topic"><span class="eyebrow"><b>AU-6(b)</b> <span> / </span> Audit and accountability</span><span class="badge gap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 17H2zM12 9v4m0 3v.2"/></svg>Other than satisfied</span></div>
+    <h2 id="heading-2">Did the audit findings reach the incident lead?</h2>
+    <div class="inspector" role="group" aria-label="Finding details">
+    <input type="radio" class="vh tab-e" name="tab2" id="e2" checked><label class="tab" for="e2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Evidence</label>
+    <input type="radio" class="vh tab-n" name="tab2" id="n2"><label class="tab" for="n2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10m-10 4h6"/></svg>Reviewer notes</label>
+    <div class="source">
+    <div class="sourcetop"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6"/></svg><b>Audit handoff ticket</b></span><span>Ticket 08 &nbsp; · &nbsp; 14 May 2026</span></div>
+    <div class="sheet"><div class="row"><span aria-hidden="true">01</span><p>The weekly review identified a sequence of failed sign-ins that required escalation to the incident lead.</p></div><div class="row"><span aria-hidden="true">02</span><p><mark>The analyst closed the ticket without sending the findings to the incident lead.</mark></p></div><div class="row"><span aria-hidden="true">03</span><p>A follow-up task is open for the operations manager.</p></div></div>
+    <label class="hilite" for="highlight2"><input id="highlight2" type="checkbox" checked> Highlight cited passage</label>
+    </div>
+    <div class="note">
+    <div class="note-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 20 9 9 20H4v-5zM12 7l5 5"/></svg><b>Reviewer’s observation</b></div>
+    <p>The team documented the event. The handoff ticket explicitly records that the designated recipient never received the findings.</p><p class="citation">Audit handoff ticket &nbsp; · &nbsp; Ticket 08 &nbsp; · &nbsp; Line 02</p>
+    <details><summary>What would document the handoff?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Request the sent notification or an acknowledgment from the incident lead, tied to this ticket. An open follow-up task leaves the original gap unresolved.</p></details>
+    </div></div>
+    <div class="viewerfoot"><span>Example 2 of 4</span><label class="step" for="case-3">Next finding <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></label></div>
+    </article><article id="view-3" aria-labelledby="heading-3" class="viewer">
+    <div class="topic"><span class="eyebrow"><b>PE-2(a)</b> <span> / </span> Physical protection</span><span class="badge ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Satisfied</span></div>
+    <h2 id="heading-3">Is there an approved list for the server room?</h2>
+    <div class="inspector" role="group" aria-label="Finding details">
+    <input type="radio" class="vh tab-e" name="tab3" id="e3" checked><label class="tab" for="e3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Evidence</label>
+    <input type="radio" class="vh tab-n" name="tab3" id="n3"><label class="tab" for="n3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10m-10 4h6"/></svg>Reviewer notes</label>
+    <div class="source">
+    <div class="sourcetop"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6"/></svg><b>Facility access register</b></span><span>Room B &nbsp; · &nbsp; 15 May 2026</span></div>
+    <div class="sheet"><div class="row"><span aria-hidden="true">01</span><p>The facilities team prepared the May roster for the server room in Building B.</p></div><div class="row"><span aria-hidden="true">02</span><p><mark>The site manager approved the named access list for all six authorized staff on 15 May.</mark></p></div><div class="row"><span aria-hidden="true">03</span><p>The facilities desk filed the signed register with the site records.</p></div></div>
+    <label class="hilite" for="highlight3"><input id="highlight3" type="checkbox" checked> Highlight cited passage</label>
+    </div>
+    <div class="note">
+    <div class="note-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 20 9 9 20H4v-5zM12 7l5 5"/></svg><b>Reviewer’s observation</b></div>
+    <p>The register identifies the room, the roster and the person who approved it. The extract omits individual staff names.</p><p class="citation">Facility access register &nbsp; · &nbsp; Room B &nbsp; · &nbsp; Line 02</p>
+    <details><summary>Does approval prove badge enforcement?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>The roster shows authorization. To examine badge enforcement, compare the roster with current badge permissions in a separate review.</p></details>
+    </div></div>
+    <div class="viewerfoot"><span>Example 3 of 4</span><label class="step" for="case-4">Next finding <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></label></div>
+    </article><article id="view-4" aria-labelledby="heading-4" class="viewer">
+    <div class="topic"><span class="eyebrow"><b>CP-9(a)</b> <span> / </span> Contingency planning</span><span class="badge pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Not reviewed</span></div>
+    <h2 id="heading-4">Were user data backups reviewed?</h2>
+    <div class="inspector" role="group" aria-label="Finding details">
+    <input type="radio" class="vh tab-e" name="tab4" id="e4" checked><label class="tab" for="e4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Evidence</label>
+    <input type="radio" class="vh tab-n" name="tab4" id="n4"><label class="tab" for="n4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10m-10 4h6"/></svg>Reviewer notes</label>
+    <div class="source">
+    <div class="sourcetop"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6"/></svg><b>Review scope memo</b></span><span>Section 3 &nbsp; · &nbsp; 18 May 2026</span></div>
+    <div class="sheet"><div class="row"><span aria-hidden="true">01</span><p>This review covers identity operations, audit handoffs and physical access.</p></div><div class="row"><span aria-hidden="true">02</span><p><mark>The review team deferred examination of user data backups to a separate recovery exercise.</mark></p></div><div class="row"><span aria-hidden="true">03</span><p>The recovery lead will bring the backup job history to that session.</p></div></div>
+    <label class="hilite" for="highlight4"><input id="highlight4" type="checkbox" checked> Highlight cited passage</label>
+    </div>
+    <div class="note">
+    <div class="note-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 20 9 9 20H4v-5zM12 7l5 5"/></svg><b>Reviewer’s observation</b></div>
+    <p>The memo records a scope decision. This example contains no conclusion about whether backups ran successfully.</p><p class="citation">Review scope memo &nbsp; · &nbsp; Section 3 &nbsp; · &nbsp; Line 02</p>
+    <details><summary>What should the next review cover?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Confirm the systems and schedule in scope. Ask the recovery lead for dated backup job records covering the agreed period.</p></details>
+    </div></div>
+    <div class="viewerfoot"><span>Example 4 of 4</span><label class="step" for="case-1">First finding <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></label></div>
+    </article></div>
+</section>
+<div class="footnote"><p>These four examples are fixed. The demo cannot accept files or assess your system.</p><a href="#about">How this works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+<section id="report" class="report" aria-labelledby="report-title">
+<div class="eyebrow flag">Lantern Cloud &nbsp; / &nbsp; Synthetic data</div>
+<div class="reporthead"><h2 id="report-title">Sample report</h2><div class="downloads"><a href="lantern-review.txt" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg> Review notes <small>TXT</small></a><a href="lantern-findings.csv" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg> Findings <small>CSV</small></a></div></div>
+<p>Illustrative findings for a fictional organization. Each reference covers only the question shown.</p>
+<div class="reportlist"><article><div><span class="ref">AC-2(g)</span><h3>Account monitoring</h3></div><span class="badge ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Satisfied</span><div><p>The production shift log documents account monitoring and follow-up.</p><small>Identity operations log · Entry 14 · 12 May 2026</small></div></article><article><div><span class="ref">AU-6(b)</span><h3>Audit reporting</h3></div><span class="badge gap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 17H2zM12 9v4m0 3v.2"/></svg>Other than satisfied</span><div><p>The incident lead did not receive the audit findings.</p><small>Audit handoff ticket · Ticket 08 · 14 May 2026</small></div></article><article><div><span class="ref">PE-2(a)</span><h3>Facility access list</h3></div><span class="badge ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Satisfied</span><div><p>The signed register identifies the approved server room roster.</p><small>Facility access register · Room B · 15 May 2026</small></div></article><article><div><span class="ref">CP-9(a)</span><h3>User data backups</h3></div><span class="badge pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Not reviewed</span><div><p>The team deferred user data backups to a separate review.</p><small>Review scope memo · Section 3 · 18 May 2026</small></div></article></div>
+<p class="fine">These examples are authored for demonstration. They do not establish compliance or authorization.</p><a class="back" href="#review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg> Back to findings</a></section>
+<section id="about" class="aboutdemo"><div><div class="eyebrow flag">About this demo</div><h2>What you’re seeing</h2></div>
+<div class="faq"><details open><summary>Where do the examples come from?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Lantern Cloud, its documents and the four review notes are fictional. The control references are based on NIST SP 800-53 Rev. 5. The questions are abbreviated for this walkthrough.</p></details>
+<details><summary>Can I try my own documents?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>This public walkthrough displays prepared examples only. For a private evaluation, contact <a href="mailto:info@sparkae.ai">info@sparkae.ai</a> without attaching assessment documents or sensitive information.</p></details>
+<details><summary>What does a finding mean here?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Each label reflects a fictional reviewer’s observation about one question. It does not apply to a whole control, demonstrate a live assessment or establish an authorization decision.</p></details></div>
+</section></main>
+<footer><div class="wrap"><b>SparkAE</b> <span>Evidence review demo</span><a href="#top">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a></div></footer>
+</body></html>

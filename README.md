@@ -1,16 +1,15 @@
 # SparkAE — public reference build
 
-[![SparkAE — every determination, traced to evidence](static/og-card.png)](https://sparkae.ai)
+[sparkae.ai](https://sparkae.ai) serves the static pages in `website/` and
+a small set of shared assets. The **interactive sample** presents four
+fictional Lantern Cloud findings. It accepts no uploads, runs no assessor
+and provides two fixed sample downloads. The fit-call form on the homepage
+is separate from the sample.
 
-**The public site and in-browser reference engine at [sparkae.ai](https://sparkae.ai).**
-Open `demo-standalone.html`. No build, no server, no network.
-
-SparkAE reads an assessment package, evaluates every “Determine if”
-objective using seven recorded gates of text and date rules, and shows what
-the evidence supports, contradicts, or fails to prove. Interview and
-Test stay with the assessor. This repository is served as-is by Netlify
-at **https://sparkae.ai** and is maintained here (see *How this
-repository is maintained*).
+The remainder of this README describes the **Apache-2.0 reference engine**
+in the repository root. It remains available here for local use. Open the
+root `demo-standalone.html` to try that build. It is separate from the
+hosted demo and the private commercial product.
 
 **What it gets wrong is published, not only fixed.** On 2026-09-11 an outside
 review uploaded two documents about account monitoring and multi-factor
@@ -31,26 +30,21 @@ a number from it.
 | `demo-engine.js` — the deterministic assessor with seven recorded gates of text and date rules: BM25 retrieval, concept coverage, evidence strength, ODP resolution, refutation / contradiction / draft detection, temporal coherence, determination | Multi-tenant API (`/v1/documents`, `/v1/assessments`), Postgres row-level security, hash-chained audit log |
 | `demo-standalone-catalog.js` — NIST SP 800-53A Rev 5 determination statements with FedRAMP baseline tags | PDF and XLSX text extraction; Nessus / ZAP scan ingestion into POA&M |
 | `demo-exports.js` — six builders: OSCAL 1.1.2 Assessment Results (JSON), findings CSV, RET CSV, POA&M CSV, TCW CSV, executive summary (text) — plus the reproducibility receipt | SAR / SAP DOCX, SRTM / CIS / CRM XLSX, OSCAL POA&M and the other server-side export formats |
-| `demo-standalone.html` — the live demo (§01 runs the engine above; §02–§09 are labelled walkthroughs), `demo-20x.html`, the site pages, self-hosted fonts, per-page CSP | Optional LLM modes, integrations, the assessor console, ten analytical services |
-| `tests/` — the conformance suite CI runs on every pull request and on every push to `main` | The product test suite and Postgres/RLS suites (private; not a published count) |
+| `demo-standalone.html` — the local reference demo (§01 runs the engine above; §02–§09 are labelled walkthroughs), `demo-20x.html`, the site pages, self-hosted fonts, per-page CSP | Optional LLM modes, integrations, the assessor console, ten analytical services |
+| `tests/` — the local reference conformance and browser tests | The product test suite and Postgres/RLS suites (private; not a published count) |
 
 This repository is **not** the SparkAE server product. There is no package
 to install: no `pyproject.toml`, no Docker image, no `/v1` API.
 `pip install .` from this checkout will not yield PDF/XLSX parsers, LLM
 modes, or the assessor console.
 
-The homepage in this tree is the marketing site for the commercial
-product **and** the host of the browser demo. Treat `pip install`,
-`FRAMEWORK=`, `localhost:8000/v1`, and Docker snippets on `index.html`
-as server-product copy, not instructions for this repo. §02–§09 and
-`demo-20x.html` are guided walkthroughs; they are not executed by
-`demo-engine.js`.
+The root `index.html` and `demo-20x.html` are retained with the local
+reference build. Product examples on those pages are historical. For the
+current website, see `website/index.html` and `website/demo-standalone.html`.
+Neither the hosted sample nor the local reference build includes the
+commercial server.
 
-The **Source** link on the site points here so that anyone can inspect exactly
-how a verdict is reached and reproduce it offline. It does not demonstrate
-the server product; nothing in this tree runs `pip install` or Docker.
-
-## Run it
+## Run the local reference build
 
 ```text
 open demo-standalone.html      # from disk (file://) or any static host
@@ -234,7 +228,7 @@ non-file request aborted. `own-file-stress.mjs` uploads a committed, wholly
 fictional package (`tests/fixtures/own-file-stress/`) through the real input,
 runs §01 on it, and holds that it was read and that no request, body, POST or
 egress call left the page. `pages.mjs` serves the whole tree over a local HTTP
-server and opens every published page, because a page that throws on load
+server and opens every local reference page, because a page that throws on load
 would otherwise ship green: `check.mjs` only parses the inline scripts, and
 until this existed no page but the demo was ever executed. It asks the least a
 visitor is owed — the page renders, it does not throw, it reaches no other
@@ -255,7 +249,7 @@ which selection emptied the table, and that a walkthrough names the exports
 its step would produce without offering them as downloads it cannot make.
 
 `check.mjs` checks: every script parses; the catalog counts above; no
-published file loads or calls a third-party origin and every page's CSP is
+reference file loads or calls a third-party origin and every page's CSP is
 `connect-src 'self'`; no clock or randomness in the engine or exporters; the
 gate model; determinism (same input twice → same verdict digest and
 byte-identical OSCAL; a missing date throws; a different date changes the
@@ -271,11 +265,10 @@ every push to `main`.
 
 ## How this repository is maintained
 
-**This repository is the public face, and it is authoritative for it.**
-What is here is what https://sparkae.ai serves: changes are made, reviewed
-and merged here, and the deploy follows from `main`. Open an issue or a pull
-request and it lands in the thing you are looking at. Contributions are
-welcome under the constraints in `CONTRIBUTING.md`.
+The production website builds from `main` using `netlify.toml`.
+Only files selected or generated by `website/build.mjs` enter `site-dist/`.
+Keep customer material, private source code and secrets out of this public
+repository, including its branches and pull requests.
 
 The SparkAE server product is developed in a separate private repository and
 is not published. That is a different codebase, not an upstream of this one —
@@ -286,7 +279,7 @@ verdict digest moved with it.
 
 ### Citing a state
 
-Work lands continuously on `main`, and `main` is what sparkae.ai serves. **This
+The local reference build is maintained on `main`. **This
 repository carries no release tags**, so what identifies a state worth citing is
 the reproducibility tuple rather than a label:
 
@@ -306,77 +299,22 @@ and the suite is real; the accuracy evidence behind them is sixteen cases someon
 chose, described under *Accuracy* above. That is the honest shape of something
 you are invited to examine and argue with rather than to depend on.
 
-Hosting: `netlify.toml` publishes the repository root with no build step,
-`_headers` sets a per-page Content-Security-Policy and the usual security
-headers, and `_redirects` provides the forced `/demo` short link. `script-src`
-carries no `'unsafe-inline'`: the four pages that inline a script list that
-script's `sha256` and nothing else, so the policy admits the code in the file
-and refuses anything a page grew afterwards. That is why the site sets its
-behaviour through delegated `data-action` listeners rather than `onclick`
-attributes — under this policy an attribute handler does not run. A control
-carrying one is a `<button>` or an anchor with an `href`, because moving the
-behaviour out of the markup is not a reason for a `<div>` to keep acting like a
-button. `tests/check.mjs`
-§20 recomputes each hash from the page, compares the two sets for equality, and
-rejects a `data-action` on anything a keyboard cannot reach;
-`tests/pages.mjs` then loads every page in a browser holding its published
-policy and fails on a violation.
+### Build and verify the public website
 
-Three sections of `tests/check.mjs` hold what the pages *claim*, ported from
-the private repository's site tests when that repository stopped carrying a
-copy of this site. §21 reads the OSCAL document the demo downloads and follows
-every reference — a `risk-uuid` that satisfies the schema's uuid pattern and
-resolves to nothing is valid JSON and a useless record, and the schema check
-cannot see it. §22 holds the social card and the error page: the figures baked
-into `static/og-card.png` are read out of its source, `static/og-card.src.html`,
-and must be the catalog's own High-baseline counts stated on the homepage
-against the same nouns; `404.html` may carry no path-relative URL, because
-Netlify renders it *at* the unmatched path. §23 is the copy: every catalog
-count labelled and correct, no near miss next to an objective word, the
-independence sentences present, no draft note, no internal reference, one
-contact address, every form control labelled, every fragment link resolving.
-None of it is a style guide — each check is a factual, legal or accessibility
-claim a copy edit could quietly reverse.
+Use Node.js 22 or newer from the repository root.
 
-**Served as-is** is meant literally, and it is a claim about the deployed site
-rather than about these files, so it has its own check:
-
-```bash
-node tests/check_published.mjs          # or --site <deploy-preview-url>
+```sh
+node website/build.mjs
+node tests/check_published.mjs  # optionally add --site https://<preview-host>
 ```
 
-It fetches every published file from `https://sparkae.ai` and compares the
-bytes with the working tree, then confirms `/` is `index.html`, that `/demo`
-and `/3pao.html` are still 301s, that Netlify's own config files are not
-served as content, and that the security headers and the per-page
-Content-Security-Policy are the ones the host actually returns — `_headers` is
-a statement of intent, and this is the only check that reads the wire. It
-compares each route's served `script-src` against the `_headers` rule for that
-route, token for token, because that directive now carries a per-page hash: a
-hash that is right in the file and stale on the wire is invisible to every
-offline check here, and so is an `'unsafe-inline'` added through the host's own
-UI, where no commit records it.
-
-It also asks whether anything *unpublished* is really gone. The file comparison
-walks this repository, so it can only ask whether a file that exists here is
-served correctly; a file live on the site but deleted from this tree is
-invisible to it. Paths that must stay gone are listed in `MUST_NOT_BE_SERVED`
-at the top of the script.
-
-Run it from a checkout of the commit that was deployed — a tree ahead of the
-last deploy differs for the ordinary reason.
-
-This is the only check here that uses the network, so it is not part of
-`tests/check.mjs` and not a merge gate; CI runs it weekly and on demand.
-
-It exists because the claim was false and nothing noticed. Netlify's Pretty
-URLs post-processing is on unless a project says otherwise, and it rewrites the
-*published* HTML — every internal `href="x.html"` is served as `href='/x'` — so
-all seven pages differed from the files here, and the site's own links pointed
-at addresses its `canonical` tags disclaim. `netlify.toml` now pins it off, and
-`tests/check.mjs` fails if that pin goes away. Netlify still answers both `/x`
-and `/x.html`, so anything already linking the extensionless form keeps
-landing; the site just no longer emits it.
+The build stages a clean output directory, checks the sample and download
+digests and generates the routing and security headers. Review the sample
+files and update their pinned digests together for intentional revisions.
+The published-site check compares the generated files with the host, allows
+Netlify to process the fit-call form tag, and checks redirects, content
+security policies and excluded routes. The remaining tests above exercise
+the local reference build.
 
 ## Licence
 

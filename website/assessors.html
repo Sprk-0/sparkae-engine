@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SparkAE for independent assessors — Evidence review</title>
+<meta name="description" content="Compare fictional findings with their source records. Explore the limits of each conclusion and the follow-up questions an assessor might ask.">
+<link rel="canonical" href="https://sparkae.ai/assessors.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F1419'/%3E%3Cpath d='M16 5L25 16L16 27L7 16Z' fill='%23B23A1C'/%3E%3C/svg%3E">
+<!-- Open Graph / social cards -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SparkAE">
+<meta property="og:url" content="https://sparkae.ai/assessors.html">
+<meta property="og:title" content="SparkAE for independent assessors — Evidence review">
+<meta property="og:description" content="Compare fictional findings with their source records. Explore the limits of each conclusion and the follow-up questions an assessor might ask.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SparkAE for independent assessors — Evidence review">
+<meta name="twitter:description" content="Compare fictional findings with their source records. Explore the limits of each conclusion and the follow-up questions an assessor might ask.">
+<link rel="stylesheet" href="ae-editorial.css" integrity="sha384-LpArB623wEGstWRRsUAdaIEdseKGnJc7mC4VMyxXzHHkZIOn3+YEwJUfpv007dcZ" crossorigin="anonymous">
+<style>
+/* ── Assessor page-specific components (editorial tokens only) ── */
+/* auto-fit, not repeat(3,1fr) — three hard columns overflow a phone. */
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.exam-card{background:var(--paper);padding:30px 26px;transition:background .25s}
+.exam-card:hover{background:var(--paper-warm)}
+.exam-card .exam-num{font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--vermillion);margin-bottom:12px}
+.exam-card h3{font-family:var(--font-display);font-size:17.5px;font-weight:500;color:var(--ink);margin-bottom:8px;line-height:1.35}
+.exam-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.65}
+.exam-note{margin-top:26px;font-size:13.5px;line-height:1.7;color:var(--ink-soft);max-width:80ch}
+
+
+.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.trust-card{background:var(--paper);padding:28px 26px;transition:background .25s}
+.trust-card:hover{background:var(--paper-warm)}
+.trust-card h3{font-family:var(--font-display);font-size:17px;font-weight:500;color:var(--ink);margin-bottom:10px;line-height:1.3}
+.trust-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+.trust-card p strong{color:var(--ink);font-weight:600}
+
+
+.partner-box{background:var(--paper);border:1px solid var(--rule);border-left:3px solid var(--vermillion);padding:36px;margin-top:32px}
+.partner-box .pb-title{font-family:var(--font-display);font-size:22px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.partner-box .pb-price{font-family:var(--font-mono);font-size:13px;color:var(--ink-soft);margin-bottom:24px;letter-spacing:0.04em}
+
+.partner-note{font-size:13px;color:var(--ink-soft);line-height:1.6;margin-bottom:20px}
+
+.minicta{display:flex;gap:24px;align-items:center;max-width:840px;margin:0 auto;background:var(--paper);border:1px solid var(--rule);padding:28px 32px}
+.minicta .mc-title{font-family:var(--font-display);font-size:18px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.minicta .mc-body{font-size:13px;color:var(--ink-soft);line-height:1.5}
+
+@media (max-width:900px){
+  .trust-grid{grid-template-columns:1fr}
+  .minicta{flex-direction:column;align-items:flex-start;gap:16px}
+}
+</style>
+
+</head>
+<body>
+
+
+<!-- ══ MASTHEAD ══ -->
+<nav aria-label="Main">
+  <a href="index.html" style="text-decoration:none"><div class="logo"><div class="mark">S</div> Spark<span>AE</span></div></a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="assessors.html" class="active" aria-current="page">For Assessors</a>
+    <a href="demo-standalone.html">Sample Demo</a>
+    <a href="integrations.html">Integrations</a>
+  </div>
+  <a href="index.html#cta" class="nav-cta">Talk to the founder</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge fade-up"><span class="dot"></span> For independent assessors</div>
+    <h1 class="fade-up fade-up-1">How far does <em>the evidence go?</em></h1>
+    <p class="sub fade-up fade-up-2">A signed list shows who has permission to enter a room. To check whether the badge system enforces that decision, you need a second record. Explore four examples of where to draw that line.</p>
+    <div class="ctas fade-up fade-up-3">
+      <a class="btn btn-primary" href="demo-standalone.html">Review the examples →</a>
+      <a class="btn btn-ghost" href="#cta">Request a fit call</a>
+    </div>
+  </div>
+</section>
+
+<section id="examine" class="warm">
+  <div class="container">
+    <div class="section-label">Lantern Cloud · Fictional review</div>
+    <div class="section-title">Which question would <em>you ask next?</em></div>
+    <div class="section-sub">Open the sample demo, read the highlighted passage and compare your next question with the reviewer’s notes.</div>
+    <div class="exam-grid">
+      <div class="exam-card fade-up">
+        <div class="exam-num">AC-2(g) · Account monitoring</div>
+        <h3>Which tenants did the team check?</h3>
+        <p>The shift log covers production. Ask for the other tenants’ logs before extending the finding.</p>
+      </div>
+      <div class="exam-card fade-up">
+        <div class="exam-num">AU-6(b) · Audit reporting</div>
+        <h3>Did the incident lead hear about it?</h3>
+        <p>The analyst closed the ticket without sending the findings. A follow-up should tie the notification or acknowledgment to that ticket.</p>
+      </div>
+      <div class="exam-card fade-up">
+        <div class="exam-num">CP-9(a) · User data backups</div>
+        <h3>Did anyone review the backup jobs?</h3>
+        <p>The scope memo defers that work. Leave the question open until the recovery team supplies dated records.</p>
+      </div>
+    </div>
+    <p class="exam-note">The public demo uses prepared findings. It cannot accept your documents or determine compliance.</p>
+  </div>
+</section>
+
+<section id="solution">
+  <div class="container">
+    <div class="section-label" id="roi">Private evaluation</div>
+    <div class="section-title">Plan a review <em>with your team.</em></div>
+    <div class="section-sub">For a separate evaluation of the commercial product, agree on the cases, safeguards and measures that matter to your practice.</div>
+    <div class="trust-grid" id="trust">
+      <div class="trust-card"><h3>Set the scope</h3><p>Choose a small set of questions with known answers. Include a case where the supporting record is incomplete.</p></div>
+      <div class="trust-card"><h3>Agree on data handling</h3><p>Start with fictional records. Decide who may access any other material, how to transfer it and when to delete it.</p></div>
+      <div class="trust-card"><h3>Check each citation</h3><p>Have a second reviewer locate the passage and record any disagreement with the finding.</p></div>
+      <div class="trust-card"><h3>Measure review time</h3><p>Compare the time spent on the same cases, including corrections and follow-up, with your current process.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Commercial inquiries -->
+<section class="warm">
+  <div class="container" style="max-width:720px">
+    <div class="section-label">For assessment firms</div>
+    <div class="section-title">Discuss your assessment workflow</div>
+
+    <div class="partner-box">
+      <div class="pb-title">SparkAE for assessment firms</div>
+      <div class="pb-price">Commercial software · Private evaluation</div>
+      <div class="partner-note">Tell us what your reviewers need and which tools they use. Leave customer information and assessment evidence out of your inquiry.</div>
+      <a class="price-btn" href="#cta">Request a fit call</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MINI CTA / DEMO ══ -->
+<section>
+  <div class="container">
+    <div class="minicta">
+      <div style="flex:1">
+        <div class="mc-title">Explore the sample review</div>
+        <div class="mc-body">Compare the four fictional findings and read the source notes. No signup required.</div>
+      </div>
+      <a href="demo-standalone.html" class="btn btn-ghost" style="padding-inline:14px">View sample demo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta-section" id="cta">
+  <div class="container">
+    <h2>Talk to the founder <em>about your engagement.</em></h2>
+    <p>Bring your questions about scope, data handling and the handoff to your reviewers.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-vermillion" style="font-size:15px;padding:18px 40px" href="index.html#cta">Request a fit call →</a>
+    </div>
+    <div style="margin-top:24px;font-family:var(--font-mono);font-size:13px;color:var(--ink-soft)">
+      Email <a href="mailto:info@sparkae.ai">info@sparkae.ai</a>
+    </div>
+    <p style="margin-top:28px;font-size:12px;line-height:1.6;color:var(--ink-soft);max-width:680px;margin-left:auto;margin-right:auto">
+      SparkAE assists with assessment preparation. The independent assessment service controls the scope, testing, conclusions and final deliverables. SparkAE does not issue the official Security Assessment Report or grant an Authorization to Operate.
+    </p>
+  </div>
+</section>
+
+<!-- ══ COLOPHON FOOTER ══ -->
+<footer>
+  <div class="container" style="text-align:center">
+    <div class="colophon-brand">Spark<span>AE</span></div>
+    <div style="margin-bottom:8px">
+      <a href="index.html">Home</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="assessors.html">For Assessors</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="demo-standalone.html">Sample Demo</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="integrations.html">Integrations</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="privacy.html">Privacy</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="terms.html">Terms</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="demo-standalone.html#report">Sample report</a>
+    </div>
+    <div class="foot-rule"></div>
+    <div>NIST SP 800-53 Rev. 5 · Four fictional examples</div>
+    <div style="margin-top:10px;font-size:11px;line-height:1.6;color:#7A8290;max-width:780px;margin-left:auto;margin-right:auto">
+      The demo uses sample records only. Contact us separately about private evaluations and data handling.
+    </div>
+    <div style="margin-top:12px;color:#7A8290">© 2026 ONE Solution Cyber (ONeill Enterprises LLC). SparkAE is a product of ONE Solution Cyber.</div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Scope,Control reference,Topic,Illustrative finding,Source,Locator,Date,Observation
+Lantern Cloud - synthetic sample,AC-2(g),Account monitoring,Satisfied,Identity operations log,Entry 14 - line 02,12 May 2026,The production shift log documents account monitoring and follow-up.
+Lantern Cloud - synthetic sample,AU-6(b),Audit reporting,Other than satisfied,Audit handoff ticket,Ticket 08 - line 02,14 May 2026,The incident lead did not receive the audit findings.
+Lantern Cloud - synthetic sample,PE-2(a),Facility access list,Satisfied,Facility access register,Room B - line 02,15 May 2026,The signed register identifies the approved server room roster.
+Lantern Cloud - synthetic sample,CP-9(a),User data backups,Not reviewed,Review scope memo,Section 3 - line 02,18 May 2026,The team deferred user data backups to a separate review.

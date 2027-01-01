@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SparkAE — Service Status</title>
+<meta name="description" content="View component status, incident history and scheduled maintenance for a hosted deployment when a dated snapshot is available.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://sparkae.ai/status.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F1419'/%3E%3Cpath d='M16 5L25 16L16 27L7 16Z' fill='%23B23A1C'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SparkAE">
+<meta property="og:url" content="https://sparkae.ai/status.html">
+<meta property="og:title" content="SparkAE — Service Status">
+<meta property="og:description" content="View component status, incident history and scheduled maintenance for a hosted deployment when a dated snapshot is available.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SparkAE — Service Status">
+<meta name="twitter:description" content="View component status, incident history and scheduled maintenance for a hosted deployment when a dated snapshot is available.">
+<link rel="stylesheet" href="ae-editorial.css" integrity="sha384-LpArB623wEGstWRRsUAdaIEdseKGnJc7mC4VMyxXzHHkZIOn3+YEwJUfpv007dcZ" crossorigin="anonymous">
+<style>
+  body { background: var(--paper); }
+  .status-wrap { max-width: 880px; margin: 0 auto; padding: 72px 24px 80px; position: relative; z-index: 2; }
+  @media (max-width:900px) { .status-wrap { padding-top: 120px; } }
+  .status-head { border-bottom: 1px solid var(--rule); padding-bottom: 20px; margin-bottom: 28px; }
+  .status-head h1 { font-family: var(--font-display); font-weight: 500; font-size: 40px; letter-spacing: -0.02em; color: var(--ink); }
+  .status-head h1 span { color: var(--vermillion); }
+  .status-head .subtitle { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-top: 8px; }
+  .summary { padding: 22px 24px; border: 1px solid var(--rule); border-left: 3px solid var(--moss); background: var(--paper-warm); margin-bottom: 16px; }
+  .summary h2 { font-family: var(--font-display); font-weight: 500; font-size: 20px; color: var(--ink); margin-bottom: 4px; }
+  .summary p { font-size: 14px; color: var(--ink-soft); margin: 0; }
+  .placeholder-note { font-family: var(--font-mono); font-size: 11px; line-height: 1.6; color: var(--ink-soft); border: 1px dashed var(--rule); padding: 12px 16px; margin-bottom: 36px; }
+  .status-section { margin-top: 36px; }
+  .status-section > h2 { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--vermillion); border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin-bottom: 14px; }
+  .component { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border: 1px solid var(--rule); margin-bottom: 8px; background: var(--paper); }
+  .component-name { font-weight: 600; color: var(--ink); }
+  .component-detail { color: var(--ink-soft); font-size: 13px; margin-top: 3px; }
+  .badge { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; }
+  .badge.operational { background: rgba(61,82,53,0.15); color: var(--moss); }
+  .badge.degraded { background: rgba(212,160,23,0.15); color: var(--amber); }
+  .badge.outage { background: rgba(178,58,28,0.12); color: var(--vermillion); }
+  .badge.unknown { background: rgba(136,146,160,0.15); color: var(--ink-soft); }
+  .incident { padding: 16px 0; border-bottom: 1px solid var(--rule-soft); }
+  .incident-meta { color: var(--ink-soft); font-family: var(--font-mono); font-size: 12px; }
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a href="index.html" style="text-decoration:none"><div class="logo"><div class="mark">S</div> Spark<span>AE</span></div></a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="assessors.html">For Assessors</a>
+    <a href="demo-standalone.html">Sample Demo</a>
+    <a href="integrations.html">Integrations</a>
+  </div>
+  <a href="index.html#cta" class="nav-cta">Talk to the founder</a>
+</nav>
+
+<div class="status-wrap">
+  <header class="status-head">
+    <h1>Spark<span>AE</span> Status</h1>
+    <p class="subtitle">Component health, incident history, and scheduled maintenance</p>
+    <p class="subtitle" style="margin-top:10px"><strong>These readings apply to a hosted deployment.</strong> Components show “No data” until a dated snapshot provides a reading. The public sample demo is separate.</p>
+  </header>
+
+  <div class="summary">
+    <h2 id="summary-head">No status snapshot published</h2>
+    <p>Snapshot date · <span id="last-checked">—</span></p>
+  </div>
+
+  <div class="placeholder-note">
+    Each reading applies to the time shown above. This page does not poll
+    service health endpoints.
+  </div>
+
+  <div class="status-section">
+    <h2>Components</h2>
+
+    <div class="component">
+      <div>
+        <div class="component-name">API</div>
+        <div class="component-detail">Service availability</div>
+      </div>
+      <span class="badge unknown" data-component="api">No data</span>
+    </div>
+
+    <div class="component">
+      <div>
+        <div class="component-name">Dashboard</div>
+        <div class="component-detail">Dashboard availability</div>
+      </div>
+      <span class="badge unknown" data-component="dashboard">No data</span>
+    </div>
+
+    <div class="component">
+      <div>
+        <div class="component-name">Document storage</div>
+        <div class="component-detail">Storage availability</div>
+      </div>
+      <span class="badge unknown" data-component="document-storage">No data</span>
+    </div>
+
+    <div class="component">
+      <div>
+        <div class="component-name">Background workers</div>
+        <div class="component-detail">Processing availability</div>
+      </div>
+      <span class="badge unknown" data-component="background-workers">No data</span>
+    </div>
+
+    <div class="component">
+      <div>
+        <div class="component-name">Sign-in</div>
+        <div class="component-detail">Sign-in availability</div>
+      </div>
+      <span class="badge unknown" data-component="sso">No data</span>
+    </div>
+  </div>
+
+  <div class="status-section">
+    <h2>Incident history</h2>
+    <p style="color:var(--ink-soft);font-size:14px;margin-bottom:8px">Past 90 days, once a snapshot is published.</p>
+    <div id="incident-list">
+      <div class="incident">
+        <div class="incident-meta">— No snapshot published —</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-section">
+    <h2>Scheduled maintenance</h2>
+    <div id="maintenance-list">
+      <p style="color:var(--ink-soft);font-size:14px">— No snapshot published —</p>
+    </div>
+  </div>
+
+  <div class="status-section">
+    <h2>SLAs &amp; reporting</h2>
+    <p style="color:var(--ink-soft);font-size:14px;line-height:1.7">
+      No service-level commitments are published. Any notification terms for a
+      hosted deployment would be set in that customer's agreement.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="container" style="text-align:center">
+    <div class="colophon-brand">Spark<span>AE</span></div>
+    <div style="margin-bottom:8px">
+      <a href="index.html">Home</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="assessors.html">For Assessors</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="demo-standalone.html">Sample Demo</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="integrations.html">Integrations</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="privacy.html">Privacy</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="terms.html">Terms</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="demo-standalone.html#report">Sample report</a>
+    </div>
+    <div class="foot-rule"></div>
+    <div style="margin-top:12px;color:#7A8290">© 2026 ONE Solution Cyber (ONeill Enterprises LLC). SparkAE is a product of ONE Solution Cyber.</div>
+  </div>
+</footer>
+
+<script>
+const STATES = {operational: 'Operational', degraded: 'Degraded', outage: 'Outage'};
+
+function snapshotDate(value) {
+  if (typeof value !== 'string' ||
+      !/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/i.test(value)) return null;
+  const day = value.slice(0, 10);
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime()) || new Date(day).toISOString().slice(0, 10) !== day) return null;
+  return date;
+}
+
+fetch('status-data.json', {cache: 'no-store'})
+  .then(r => (r.ok ? r.json() : null))
+  .then(data => {
+    const published = data && snapshotDate(data.published_at);
+    if (!published) return;
+    document.getElementById('last-checked').textContent = published.toUTCString();
+    document.getElementById('summary-head').textContent = 'Status snapshot published';
+
+    const components = data.components || {};
+    document.querySelectorAll('[data-component]').forEach(el => {
+      const state = components[el.dataset.component];
+      if (typeof state !== 'string' || !Object.prototype.hasOwnProperty.call(STATES, state)) return;
+      el.className = 'badge ' + state;
+      el.textContent = STATES[state];
+    });
+
+    renderList('incident-list', data.incidents, 'No incidents reported in the last 90 days',
+      i => '<div class="incident">' +
+             '<div><strong>' + esc(i.title || 'Incident') + '</strong>' +
+             (i.status ? ' — ' + esc(i.status) : '') + '</div>' +
+             '<div class="incident-meta">' + esc(i.started_at || '') +
+             (i.resolved_at ? ' → ' + esc(i.resolved_at) : '') +
+             (i.impact ? ' · ' + esc(i.impact) : '') + '</div>' +
+             (i.summary ? '<div style="font-size:13px;margin-top:6px">' + esc(i.summary) + '</div>' : '') +
+           '</div>');
+
+    renderList('maintenance-list', data.maintenance, 'No maintenance scheduled',
+      m => '<div class="incident">' +
+             '<div><strong>' + esc(m.title || 'Scheduled maintenance') + '</strong></div>' +
+             '<div class="incident-meta">' + esc(m.scheduled_for || m.window || '') +
+             (m.expected_impact ? ' · ' + esc(m.expected_impact) : '') + '</div>' +
+           '</div>');
+  })
+  .catch(() => {});
+
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => (
+    {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]
+  ));
+}
+
+function renderList(id, items, emptyText, render) {
+  const el = document.getElementById(id);
+  if (!el || !Array.isArray(items)) return;
+  el.innerHTML = items.length
+    ? items.map(render).join('')
+    : '<div class="incident"><div class="incident-meta">— ' + emptyText + ' —</div></div>';
+}
+</script>
+</body>
+</html>

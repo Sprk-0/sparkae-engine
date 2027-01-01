@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SparkAE integrations — Sample files for review</title>
+<meta name="description" content="Inspect the fictional Lantern Cloud review notes and CSV columns. Compare the sample with the fields your team needs for an assessment handoff.">
+<link rel="canonical" href="https://sparkae.ai/integrations.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F1419'/%3E%3Cpath d='M16 5L25 16L16 27L7 16Z' fill='%23B23A1C'/%3E%3C/svg%3E">
+<!-- Open Graph / social cards -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SparkAE">
+<meta property="og:url" content="https://sparkae.ai/integrations.html">
+<meta property="og:title" content="SparkAE integrations — Sample files for review">
+<meta property="og:description" content="Inspect the fictional Lantern Cloud review notes and CSV columns. Compare the sample with the fields your team needs for an assessment handoff.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SparkAE integrations — Sample files for review">
+<meta name="twitter:description" content="Inspect the fictional Lantern Cloud review notes and CSV columns. Compare the sample with the fields your team needs for an assessment handoff.">
+<link rel="stylesheet" href="ae-editorial.css" integrity="sha384-LpArB623wEGstWRRsUAdaIEdseKGnJc7mC4VMyxXzHHkZIOn3+YEwJUfpv007dcZ" crossorigin="anonymous">
+<style>
+/* ── Page-specific (integrations) — editorial tokens only ── */
+
+.int-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.int-card{background:var(--paper);padding:26px 24px;transition:background .25s}
+.int-card:hover{background:var(--paper-warm)}
+.int-card .int-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.int-card .int-icon{width:38px;height:38px;border:1px solid var(--rule);background:var(--paper-warm);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.int-card h3{font-family:var(--font-display);font-size:17px;font-weight:500;color:var(--ink)}
+.int-card .int-type{font-family:var(--font-mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-soft)}
+.int-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:14px}
+.int-card .int-method{display:flex;gap:8px;flex-wrap:wrap}
+.int-tag{padding:3px 10px;font-family:var(--font-mono);font-size:9px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper)}
+.int-tag.accent{border-color:var(--vermillion);color:var(--vermillion)}
+.int-tag.moss{border-color:var(--moss);color:var(--moss)}
+.int-tag.purple{border-color:var(--purple);color:var(--purple)}
+
+/* FAQ / objections */
+.faq{background:var(--paper);border:1px solid var(--rule);border-left:3px solid var(--vermillion);padding:28px 32px;margin-bottom:16px;transition:background .25s}
+.faq:hover{background:var(--paper-warm)}
+.faq .q{font-family:var(--font-display);font-size:18px;font-weight:500;color:var(--ink);margin-bottom:10px;display:flex;align-items:flex-start;gap:12px}
+.faq .q .qi{color:var(--vermillion);flex-shrink:0;font-style:italic}
+.faq .a{font-size:14px;color:var(--ink-soft);line-height:1.7;padding-left:26px}
+.faq .a strong{color:var(--ink);font-weight:600}
+</style>
+
+</head>
+<body>
+
+
+<!-- ══ MASTHEAD ══ -->
+<nav aria-label="Main">
+  <a href="index.html" style="text-decoration:none"><div class="logo"><div class="mark">S</div> Spark<span>AE</span></div></a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="assessors.html">For Assessors</a>
+    <a href="demo-standalone.html">Sample Demo</a>
+    <a href="integrations.html" class="active" aria-current="page">Integrations</a>
+  </div>
+  <a href="index.html#cta" class="nav-cta">Talk to the founder</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="container">
+    <div class="page-meta fade-up"><span class="dot"></span> Integrations</div>
+    <h1 class="fade-up fade-up-1">What needs to travel <em>with a finding?</em></h1>
+    <p class="sub fade-up fade-up-2">A reviewer needs enough detail to locate the record behind a conclusion. Compare the Lantern Cloud sample files with the fields your team uses to track findings.</p>
+    <div class="ctas fade-up fade-up-3">
+      <a class="btn btn-primary" href="demo-standalone.html#report">View sample report →</a>
+      <a class="btn btn-ghost" href="#exports">Compare file formats</a>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="warm">
+  <div class="container">
+    <div class="section-label" id="integrations">A sample handoff</div>
+    <div class="section-title">Follow a ticket <em>from source to finding.</em></div>
+    <div class="section-sub">Try this with the fictional audit reporting example. The public demo works without connecting to your systems.</div>
+    <div class="int-grid">
+      <div class="int-card">
+        <div class="int-head"><div><div class="int-type">01 · Reference</div><h3>Find the record</h3></div></div>
+        <p>Open the CSV and find AU-6(b). Look for the source, the ticket number and the line that records the missing handoff.</p>
+        <div class="int-method"><span class="int-tag accent">Ticket 08</span><span class="int-tag">Line 02</span></div>
+      </div>
+      <div class="int-card">
+        <div class="int-head"><div><div class="int-type">02 · Context</div><h3>Read the notes</h3></div></div>
+        <p>Compare the observation with the passage in the text file. The reviewer asks for a sent notification or an acknowledgment.</p>
+        <div class="int-method"><span class="int-tag accent">Audit reporting</span></div>
+      </div>
+      <div class="int-card">
+        <div class="int-head"><div><div class="int-type">03 · Handoff</div><h3>Check your fields</h3></div></div>
+        <p>Where would your team keep the source reference and the follow-up question? Identify any extra fields your workflow requires.</p>
+        <div class="int-method"><span class="int-tag accent">Field mapping</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="exports">
+  <div class="container">
+    <div class="section-label">Sample files</div>
+    <div class="section-title">Two ways to <em>review the same case.</em></div>
+    <div class="section-sub">Both downloads contain the same four fictional examples every time. <a href="demo-standalone.html#report">Open the sample report to download them →</a></div>
+    <div class="faq">
+      <div class="q"><span class="qi">01</span> What’s in the CSV?</div>
+      <div class="a">One row per finding, with scope, control reference, topic, illustrative finding, source, locator, date and observation.</div>
+    </div>
+    <div class="faq">
+      <div class="q"><span class="qi">02</span> What’s in the text file?</div>
+      <div class="a">Each question appears alongside a source excerpt, the reviewer’s observation and a suggested follow-up.</div>
+    </div>
+    <div class="faq" id="api">
+      <div class="q"><span class="qi">03</span> Can I connect my own tools?</div>
+      <div class="a">The public demo offers sample downloads only. For a private evaluation, tell us which tools and formats your team needs. Please leave credentials and customer data out of your inquiry.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ CTA ══ -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Which tools <em>does your team use?</em></h2>
+    <p>Tell us which formats your assessment workflow needs. Please leave customer evidence out of the inquiry.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-vermillion" style="font-size:15px;padding:18px 40px" href="index.html#cta">Talk to the founder →</a>
+    </div>
+    <div style="margin-top:20px"><a href="demo-standalone.html" style="font-family:var(--font-mono);font-size:13px">or explore the sample findings →</a></div>
+    <div style="margin-top:12px;font-family:var(--font-mono);font-size:13px;color:var(--ink-soft)">
+      <a href="mailto:info@sparkae.ai">info@sparkae.ai</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COLOPHON FOOTER ══ -->
+<footer>
+  <div class="container" style="text-align:center">
+    <div class="colophon-brand">Spark<span>AE</span></div>
+    <div style="margin-bottom:8px">
+      <a href="index.html">Home</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="assessors.html">For Assessors</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="demo-standalone.html">Sample Demo</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="integrations.html">Integrations</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="privacy.html">Privacy</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="terms.html">Terms</a>
+      <span style="margin:0 8px;color:#2C3540">·</span>
+      <a href="demo-standalone.html#report">Sample report</a>
+    </div>
+    <div class="foot-rule"></div>
+    <div>NIST SP 800-53 Rev. 5 · Four fictional examples</div>
+    <div style="margin-top:10px;font-size:11px;line-height:1.6;color:#7A8290;max-width:780px;margin-left:auto;margin-right:auto">
+      The demo uses sample records only. Contact us separately about private evaluations and data handling.
+    </div>
+    <div style="margin-top:12px;color:#7A8290">© 2026 ONE Solution Cyber (ONeill Enterprises LLC). SparkAE is a product of ONE Solution Cyber.</div>
+  </div>
+</footer>
+
+</body>
+</html>
